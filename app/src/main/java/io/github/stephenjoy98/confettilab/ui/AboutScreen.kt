@@ -73,6 +73,7 @@ import io.github.stephenjoy98.common.about.*
 private val FEATURES = listOf(
     R.drawable.ic_celebration to "Try confetti live: every change replays at once on the preview, or tap Fire",
     R.drawable.ic_tune to "Dropdowns, sliders and dials for every Konfetti setting: where it starts, direction and spread, speed, damping, how many, how long, shapes, sizes, colours, spin and fading",
+    R.drawable.ic_fullscreen to "Tap the preview, or go full screen, and the confetti bursts from where you tap, on top of what is still falling, like confettijs.org",
     R.drawable.ic_layers to "Several bursts at once, each with its own settings, with presets to start from",
     R.drawable.ic_ios_share to "Export a design as Kotlin code to paste into an app, or as a JSON file to import again",
     R.drawable.ic_inventory_2 to "Save your designs on the phone and open them again",

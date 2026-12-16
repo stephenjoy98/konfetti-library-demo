@@ -66,5 +66,16 @@ object Presets {
                 ),
             ),
         ),
+        // The look of confettijs.org: thin strips bursting all round from wherever you tap.
+        Design(
+            "Sprinkles",
+            listOf(
+                Confetti(
+                    "Sprinkles", x = 0.5f, y = 0.5f, spread = 360, speed = 5f, maxSpeed = 35f, damping = 0.88f, amount = 150,
+                    durationMs = 100, timeToLiveMs = 4000, shapes = setOf(PieceShape.RECTANGLE), stripRatio = 0.25f,
+                    sizeMin = 6, sizeMax = 12, colors = Palettes.RAINBOW,
+                ),
+            ),
+        ),
     )
 }

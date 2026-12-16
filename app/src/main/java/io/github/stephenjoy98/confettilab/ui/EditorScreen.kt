@@ -119,7 +119,19 @@ fun EditorScreen(open: (Page) -> Unit) {
                 .clip(RoundedCornerShape(28.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow)
                 .semantics { contentDescription = "Preview" },
         ) {
-            ConfettiPreview(rounds, confetti, MaterialTheme.colorScheme.outline, Modifier.fillMaxSize())
+            ConfettiPreview(
+                rounds, confetti, MaterialTheme.colorScheme.outline, Modifier.fillMaxSize(),
+                onTap = { x, y -> haptic(Haptic.TAP); rounds.fireAt(design.confettis, x, y) },
+            )
+            Text(
+                "Tap anywhere to fire from there",
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 14.dp),
+            )
+            TipIconButton(
+                R.drawable.ic_fullscreen, "Full screen", tapped { open(Page.Stage) },
+                Modifier.align(Alignment.TopEnd).padding(4.dp),
+            )
             Row(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

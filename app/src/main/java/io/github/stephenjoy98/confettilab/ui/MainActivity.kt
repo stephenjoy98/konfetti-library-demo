@@ -65,6 +65,9 @@ sealed interface Page {
     /** Saved designs, with import. */
     data object Saved : Page
 
+    /** The design full screen: tap anywhere to fire. */
+    data object Stage : Page
+
     fun key(): String = when (this) {
         Settings -> "settings"
         About -> "about"
@@ -72,11 +75,12 @@ sealed interface Page {
         Features -> "features"
         Updates -> "updates"
         Saved -> "saved"
+        Stage -> "stage"
     }
 
     companion object {
         fun fromKey(key: String): Page? =
-            listOf(Settings, About, Changelog, Features, Updates, Saved).firstOrNull { it.key() == key }
+            listOf(Settings, About, Changelog, Features, Updates, Saved, Stage).firstOrNull { it.key() == key }
     }
 }
 
@@ -215,6 +219,7 @@ private fun App(requested: String?, onHandled: () -> Unit) {
                         Page.Features -> FeaturesScreen(::pop)
                         Page.Updates -> UpdatesScreen(::pop)
                         Page.Saved -> SavedScreen(::pop)
+                        Page.Stage -> StageScreen(::pop)
                     }
                 }
             }

@@ -1,6 +1,7 @@
 package io.github.stephenjoy98.confettilab.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -13,6 +14,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import io.github.stephenjoy98.confettilab.data.Confetti
 import io.github.stephenjoy98.confettilab.data.Origin
@@ -33,19 +35,36 @@ class Rounds {
 
     fun fire(confettis: List<Confetti>) {
         if (confettis.isEmpty()) return
-        // Keep the preview light: at most a dozen rounds at once, the oldest go first.
-        while (list.size >= 12) list.removeAt(0)
+        // Keep it light: at most MAX rounds at once, the oldest go first.
+        while (list.size >= MAX) list.removeAt(0)
         list += Round(next++, confettis.map { it.toParty() }, confettis.maxOf { it.lifetimeMs })
     }
 
+    /** Fires [confettis] from the spot ([x], [y]) (relative 0–1), like a click on confettijs.org. */
+    fun fireAt(confettis: List<Confetti>, x: Float, y: Float) = fire(confettis.map { it.movedTo(x, y) })
+
     fun clear() = list.clear()
+
+    private companion object { const val MAX = 24 }
     fun remove(round: Round) = list.remove(round)
 }
 
-/** The confetti, every round layered, plus a marker where the [selected] confetti starts. */
+/**
+ * The confetti, every round layered, plus a marker where the [selected] confetti starts. A tap calls [onTap] with
+ * where it landed (relative 0–1), so the caller can fire from there.
+ */
 @Composable
-fun ConfettiPreview(rounds: Rounds, selected: Confetti?, markerColor: Color, modifier: Modifier = Modifier) {
-    Box(modifier) {
+fun ConfettiPreview(
+    rounds: Rounds, selected: Confetti?, markerColor: Color, modifier: Modifier = Modifier,
+    onTap: ((x: Float, y: Float) -> Unit)? = null,
+) {
+    val tap = Modifier.then(
+        if (onTap == null) Modifier
+        else Modifier.pointerInput(onTap) {
+            detectTapGestures { o -> onTap(o.x / size.width, o.y / size.height) }
+        },
+    )
+    Box(modifier.then(tap)) {
         if (selected != null) OriginMarker(selected, markerColor)
         rounds.list.forEach { round ->
             key(round.id) {

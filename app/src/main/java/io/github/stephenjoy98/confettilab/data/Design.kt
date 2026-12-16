@@ -74,6 +74,16 @@ data class Confetti(
     }
 
     /** This confetti as the Konfetti [Party] the preview plays. */
+    /**
+     * This confetti started from ([px], [py]) instead (relative 0–1), as confetti.js does with a click: a point moves
+     * there, a line keeps its length and direction with its middle there.
+     */
+    fun movedTo(px: Float, py: Float): Confetti =
+        if (origin == Origin.LINE) {
+            val dx = px - (x + x2) / 2; val dy = py - (y + y2) / 2
+            copy(x = x + dx, y = y + dy, x2 = x2 + dx, y2 = y2 + dy)
+        } else copy(x = px, y = py)
+
     fun toParty(): Party {
         val start = Position.Relative(x.toDouble(), y.toDouble())
         val emitter = Emitter(durationMs.toLong().coerceAtLeast(1), TimeUnit.MILLISECONDS)

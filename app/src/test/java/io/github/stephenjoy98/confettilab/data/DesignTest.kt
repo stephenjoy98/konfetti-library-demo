@@ -42,4 +42,13 @@ class DesignTest {
         assertEquals("my2026Confetti", Export.functionName(Design("2026")))
         assertEquals("corner-bursts", Export.fileName(Design("Corner bursts!")))
     }
+
+    @Test
+    fun movedToPutsTheStartWhereYouTapped() {
+        val point = Confetti("p", x = 0.1f, y = 0.2f).movedTo(0.7f, 0.4f)
+        assertEquals(0.7f, point.x, 1e-6f); assertEquals(0.4f, point.y, 1e-6f)
+        val line = Confetti("l", origin = Origin.LINE, x = 0f, y = 0f, x2 = 1f, y2 = 0f).movedTo(0.5f, 0.6f)
+        assertEquals(0f, line.x, 1e-6f); assertEquals(1f, line.x2, 1e-6f)
+        assertEquals(0.6f, line.y, 1e-6f); assertEquals(0.6f, line.y2, 1e-6f)
+    }
 }

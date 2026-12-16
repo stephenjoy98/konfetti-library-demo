@@ -33,8 +33,10 @@ app-common/              Git submodule (https://github.com/stephenjoy98/app-comm
 Konfetti's `KonfettiView` reads its parties once, when it starts. To let several rounds play at the same time (a
 new Fire adds confetti on top of what is still falling, like confettijs.org), every Fire adds a `Round` to
 `Rounds`; `ConfettiPreview` draws one `KonfettiView` per round inside `key(round.id)` and removes the round when its
-longest confetti has finished. At most 12 rounds are kept. The origin marker (a dot, or a dashed line, with an
-arrow for the direction) shows the confetti being edited.
+longest confetti has finished. The origin marker (a dot, or a dashed line, with an
+arrow for the direction) shows the confetti being edited. A tap on the preview calls `Rounds.fireAt`, which moves
+every confetti's start to the tap (`Confetti.movedTo`: a point moves, a line keeps its shape centred there), as
+confetti.js does with a click. `StageScreen` (Page.Stage) is the same full screen. At most 24 rounds are kept.
 
 ## Editor (`ui/EditorScreen.kt`, `ui/Controls.kt`)
 
@@ -47,7 +49,7 @@ and `AmountDial` (a value on a clockwise arc). With Live on, the preview fires 4
 ## Pages
 
 `ui/MainActivity.kt` keeps a stack of `Page` keys in `rememberSaveable` inside app-common's `PredictiveBackPages`.
-Home is the editor; Saved designs, Settings, About, Changelog, Features and Updates are pages. To add a screen:
+Home is the editor; Stage (full screen), Saved designs, Settings, About, Changelog, Features and Updates are pages. To add a screen:
 add a `Page`, give it a key in `Page.key`/`fromKey`, and draw it in the `when` in `MainActivity`.
 
 ## Shared code (app-common)

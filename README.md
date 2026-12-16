@@ -8,11 +8,13 @@ tune it exactly the way you want with dials, sliders and dropdowns, and export i
 - **Live preview.** Every change fires the confetti again (turn Live off to fire by hand).
 - **Layered confetti.** A design holds several confettis that play together, and each Fire adds a round on top of
   the one still falling, so bursts stack instead of restarting.
+- **Tap to fire, like [confettijs.org](https://confettijs.org).** Tap anywhere on the preview and the design bursts
+  from there; go full screen to tap all over the screen. Every tap adds more.
 - **Every setting.** Where it starts (a point or a line, with ready-made spots), direction and spread on dials,
   speed range, slowing down, burst or stream, how many, for how long, delay, how long each piece lasts, fade out,
   shapes (squares, circles, strips), size, weight, colours (palettes or your own) and spin (speed, variety, flat
   turn, flip).
-- **Presets:** Explosion, Corner bursts, Parade, Rain, Fountain, Fireworks, Snow.
+- **Presets:** Explosion, Corner bursts, Parade, Rain, Fountain, Fireworks, Snow, Sprinkles.
 - **Export:** Kotlin (`fun myConfetti(): List<Party>`, paste it next to `KonfettiView(parties = myConfetti())`) or
   JSON. Copy it or share it as a file.
 - **Saved designs:** keep your designs, delete them, import a JSON file or paste one from the clipboard.

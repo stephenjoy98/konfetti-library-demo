@@ -169,6 +169,25 @@ sleep 0.4
 tap text "Fire all"
 shot 02-layered-rounds 0.5
 
+# Like confettijs.org: tap the preview and the design bursts from that spot, on top of what is still falling.
+read -r px py <<< "$(centre_match desc 'Preview')"
+if [ -n "${px:-}" ]; then
+    adb shell input tap $((px - 280)) $((py - 120)); sleep 0.3
+    adb shell input tap $((px + 280)) $((py - 60)); sleep 0.3
+    adb shell input tap "$px" "$py"
+    note "tapped the preview three times"
+else
+    note "MISSING the preview"
+fi
+shot 02b-tap-to-fire 0.6
+
+# Full screen: tap anywhere, every tap adds more.
+tap desc "Full screen"
+sleep 1.5
+for xy in "260 700" "820 1000" "540 1400" "300 1700" "780 500"; do adb shell input tap $xy; sleep 0.25; done
+shot 02c-full-screen 0.5
+back
+
 # A preset from the dropdown, then fire just the chosen confetti.
 tap text "Choose…"
 shot 03-presets-dropdown 1

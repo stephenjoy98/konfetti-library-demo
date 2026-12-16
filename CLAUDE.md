@@ -24,7 +24,7 @@ page and apps list. Read heat-map's CLAUDE.md for details.
 
 - **Layering (user, 2026-12-16: "multiple confettis can be displayed together", like confettijs.org):** a design
   is a list of confettis that all fire together, and each Fire adds a new `Round` (its own `KonfettiView` in
-  `key(id)`) on top of rounds still playing; nothing restarts. Max 12 rounds. KonfettiView reads parties only at
+  `key(id)`) on top of rounds still playing; nothing restarts. Max 24 rounds. Tapping the preview (or the full-screen Stage page) fires the design from the tap point, as the user's confettijs.org video showed (2026-12-16); preset Sprinkles copies that look. KonfettiView reads parties only at
   start, which is why it is one view per round.
 - "Just this one" fires only the selected confetti; Live fires everything 450 ms after the last change.
 - Export: Kotlin (`fun <name>Confetti(): List<Party>`) and JSON (`confetti-lab/1`, also the save/import format).
