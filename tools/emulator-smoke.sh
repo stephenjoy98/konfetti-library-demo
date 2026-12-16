@@ -1,0 +1,262 @@
+#!/usr/bin/env bash
+# Emulator smoke test, run by CI on a booted emulator: installs the debug APK, fires confetti (layered rounds, a
+# preset, one confetti on its own), taps through every group of controls, adds a confetti, exports (Kotlin and
+# JSON), saves, opens Saved, Settings incl. the light theme and About, and saves a screenshot of each, a screen
+# recording, the UI tree where a tap missed, and the logs. Exits non-zero only if the app crashed. Keep the tap
+# labels in step with the UI text.
+#
+#   tools/emulator-smoke.sh <debug.apk> <version> [output dir]
+set -uo pipefail
+
+APK=$1
+VERSION=$2
+OUT=${3:-emulator-output}
+PKG=io.github.stephenjoy98.confettilab
+mkdir -p "$OUT"
+NOTES="$OUT/steps.txt"
+: > "$NOTES"
+
+note() { echo "$*" | tee -a "$NOTES"; }
+
+shot() {
+    sleep "${2:-3}"
+    adb exec-out screencap -p > "$OUT/$1.png" && note "screenshot $1"
+}
+
+# The emulator itself sometimes shows "… isn't responding" (often the launcher); tap Wait so it doesn't block.
+dismiss_system_dialogs() {
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+    if adb shell cat /sdcard/ui.xml | grep -q "isn't responding\|keeps stopping"; then
+        local xy
+        xy=$(adb shell cat /sdcard/ui.xml | python3 -I -c "
+import re, sys
+for m in re.finditer(r'text=\"(Wait|Close app|OK)\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]', sys.stdin.read()):
+    x1, y1, x2, y2 = map(int, m.groups()[1:])
+    print((x1 + x2) // 2, (y1 + y2) // 2)
+    break
+")
+        if [ -n "$xy" ]; then
+            # shellcheck disable=SC2086
+            adb shell input tap $xy
+            note "dismissed a system 'not responding' dialog"
+            sleep 2
+        fi
+    fi
+}
+
+# Taps the centre of the first on-screen element whose text (mode text) or content description (mode desc)
+# is exactly $2. Saves the UI tree and notes it if there's no such element.
+# A slow emulator can still be drawing (or showing the launcher) at the first look, so it looks again for ~15 s.
+tap() {
+    local mode=$1 label=$2 xy="" try
+    for try in 1 2 3 4 5 6; do
+    dismiss_system_dialogs
+    # A failed dump would leave the previous tree behind; start from none.
+    adb shell rm -f /sdcard/ui.xml
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+    adb pull /sdcard/ui.xml "$OUT/.ui.xml" > /dev/null 2>&1
+    xy=$(python3 -I - "$OUT/.ui.xml" "$mode" "$label" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+path, mode, label = sys.argv[1:4]
+attr = "text" if mode == "text" else "content-desc"
+try:
+    root = ET.parse(path).getroot()
+except Exception:
+    sys.exit(0)
+for node in root.iter("node"):
+    if node.get(attr) == label:
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds", "")))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+)
+    [ -n "$xy" ] && break
+    sleep 2
+    done
+    if [ -n "$xy" ]; then
+        # shellcheck disable=SC2086
+        adb shell input tap $xy
+        note "tapped $mode \"$label\" at $xy"
+    else
+        local name
+        name="missing-$(echo "$label" | tr -c 'A-Za-z0-9' '-')"
+        cp "$OUT/.ui.xml" "$OUT/$name.xml" 2>/dev/null
+        note "MISSING $mode \"$label\" (UI tree saved as $name.xml)"
+    fi
+}
+
+back() { adb shell input keyevent KEYCODE_BACK; sleep "${1:-2}"; }
+
+# Prints "x y" for the centre of the first element whose text is exactly $1 (nothing if there's none).
+centre_of() {
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+    adb pull /sdcard/ui.xml "$OUT/.ui.xml" > /dev/null 2>&1
+    python3 -I - "$OUT/.ui.xml" "$1" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse(sys.argv[1]).getroot()
+except Exception:
+    sys.exit(0)
+for node in root.iter("node"):
+    if node.get("text") == sys.argv[2]:
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds", "")))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+}
+
+# Centre of the first element whose text starts with $1 (mode "prefix") or whose content-desc is $1 (mode "desc").
+centre_match() {
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+    adb pull /sdcard/ui.xml "$OUT/.ui.xml" > /dev/null 2>&1
+    python3 -I - "$OUT/.ui.xml" "$1" "$2" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse(sys.argv[1]).getroot()
+except Exception:
+    sys.exit(0)
+mode, want = sys.argv[2], sys.argv[3]
+for node in root.iter("node"):
+    ok = (node.get("text") or "").startswith(want) if mode == "prefix" else node.get("content-desc") == want
+    if ok:
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds", "")))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+}
+
+# Like tap, but scrolls down (up to 5 times) until the element is on screen.
+tap_scrolling() {
+    local mode=$1 label=$2 attr
+    [ "$mode" = text ] && attr=text || attr=content-desc
+    for _ in 1 2 3 4 5; do
+        adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+        if adb shell cat /sdcard/ui.xml | grep -q "$attr=\"$label\""; then
+            tap "$mode" "$label"
+            return
+        fi
+        adb shell input swipe 540 1700 540 700 300
+        sleep 1
+    done
+    tap "$mode" "$label"
+}
+
+note "Confetti Lab $VERSION on $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
+
+# -g grants the runtime permissions it asks for (notifications).
+adb install -r -g "$APK" | tee -a "$NOTES"
+
+adb logcat -c
+adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/run.mp4 &
+REC=$!
+
+adb shell am start -W -n "$PKG/.ui.MainActivity" | tee -a "$NOTES"
+# Wait (up to a minute) until the editor is really on screen before the first screenshot.
+for _ in $(seq 1 20); do
+    dismiss_system_dialogs
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+    adb shell cat /sdcard/ui.xml | grep -q 'text="Fire all"' && break
+    sleep 3
+done
+# Live fires the design as it opens: catch the confetti mid-air.
+shot 01-editor-live 1
+
+# Fire three times quickly: each round lands on top of the ones still falling (nothing restarts).
+tap text "Fire all"
+sleep 0.4
+tap text "Fire all"
+sleep 0.4
+tap text "Fire all"
+shot 02-layered-rounds 0.5
+
+# A preset from the dropdown, then fire just the chosen confetti.
+tap text "Choose…"
+shot 03-presets-dropdown 1
+read -r fx fy <<< "$(centre_match prefix 'Fireworks')"
+if [ -n "${fx:-}" ]; then adb shell input tap "$fx" "$fy"; note "picked Fireworks"; else note "MISSING the Fireworks preset"; fi
+shot 04-fireworks 2
+tap text "Just this one"
+shot 05-just-this-one 1
+
+# The controls, top to bottom.
+tap_scrolling text "Where it starts"
+shot 06-where-it-starts 2
+tap text "Line"
+shot 07-line-origin 2
+tap_scrolling text "Direction and speed"
+shot 08-dials 2
+tap_scrolling text "How many and how long"
+tap text "Stream"
+shot 09-amount 2
+tap_scrolling text "Pieces"
+tap_scrolling text "Strips"
+shot 10-pieces 2
+tap_scrolling text "Palette"
+shot 11-palette-dropdown 1
+tap text "Rainbow"
+shot 12-colours 2
+tap_scrolling desc "Add a colour"
+shot 13-colour-dialog 2
+tap text "Done"
+tap_scrolling text "Spin"
+shot 14-spin 2
+
+# Several confettis together: back to the top of the controls, add one, then fire them all.
+to_top() { for _ in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 1300 540 2200 200; done; sleep 1; }
+to_top
+tap_scrolling text "Add"
+shot 15-two-confettis 2
+tap text "Fire all"
+shot 16-all-together 1
+
+# Export: Kotlin, then JSON.
+tap desc "Export"
+shot 17-export-kotlin 3
+tap text "JSON"
+shot 18-export-json 2
+back
+
+# Save, then the Saved page.
+to_top
+tap_scrolling text "Save"
+shot 18b-save-dialog 1
+tap text "Save"
+sleep 1
+tap desc "Saved designs"
+shot 19-saved 3
+back
+
+# Settings, the light theme, About.
+tap desc "Settings"
+shot 20-settings 3
+tap text "Light"
+shot 21-settings-light 2
+back
+shot 22-editor-light 3
+tap desc "Settings"
+tap text "Dark"
+sleep 1
+tap_scrolling text "About Confetti Lab"
+shot 23-about 4
+adb shell input swipe 540 1700 540 400 300
+shot 24-about-bottom 3
+back
+back
+
+kill "$REC" 2> /dev/null
+sleep 3
+adb pull /sdcard/run.mp4 "$OUT/run.mp4" > /dev/null 2>&1 || note "no screen recording"
+
+adb logcat -d > "$OUT/logcat.txt"
+adb logcat -d -b crash > "$OUT/crash.txt"
+rm -f "$OUT/.ui.xml"
+
+if grep -q "Process: $PKG" "$OUT/crash.txt"; then
+    note "CRASH: see crash.txt"
+    exit 1
+fi
+if ! adb shell pidof "$PKG" > /dev/null; then
+    note "The app isn't running at the end of the test"
+    exit 1
+fi
+note "No crashes"

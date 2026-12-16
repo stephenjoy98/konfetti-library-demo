@@ -1,0 +1,9 @@
+Confetti Lab
+Copyright (C) 2026 @stephenjoy98
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version. See LICENSE.
+
+Confetti Lab draws its confetti with Konfetti (https://github.com/DanielMartinus/Konfetti) by Dion Segijn,
+licensed under the ISC licence. Other third-party components are listed in THIRD_PARTY_NOTICES.md.

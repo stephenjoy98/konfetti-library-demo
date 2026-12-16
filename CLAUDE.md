@@ -1,0 +1,56 @@
+# CLAUDE.md — Confetti Lab
+
+Working notes for Claude. Read this first; it keeps decisions from earlier sessions. README.md describes features
+for users; CHANGELOG.md lists every release.
+
+## The project
+
+**Confetti Lab**: an Android app to try out confetti variations from the Konfetti library (konfetti-compose 2.0.5)
+with dropdowns, sliders and dials, and export them (user, 2026-12-16). Same owner and **same rules as
+`stephenjoy98/heat-map`, `mycopi`, `recipes`, `toolkit` and `waypoint`**: mockup first, before/after pictures,
+SemVer, beta/stable CI, wide dialogs, Material Round icons (no emoji), M3 Expressive motion (app-common springs, no
+tween, `ConnectedButtonGroup`, `PredictiveBackPages`), app-common haptics, settings rows as tiles, the shared About
+page and apps list. Read heat-map's CLAUDE.md for details.
+
+- Owner: **@stephenjoy98** (GitHub), Canada. Licence GPL-3.0-or-later (LICENSE + NOTICE); Konfetti is ISC.
+- Repo **`stephenjoy98/konfetti-library-demo`**, default branch `main` (the user asked to build in `main`,
+  2026-12-16). Package `io.github.stephenjoy98.confettilab`, single `app` module, APK `confetti-lab-X.Y.Z.apk`.
+- Toolchain: Kotlin 2.2.21, AGP 8.13.0, Gradle 8.14.3, compileSdk 36, targetSdk 35, minSdk 26, Compose BOM
+  2025.09.01. Skeleton copied from toolkit 0.6.0.
+- Commit messages end with the Co-Authored-By / Claude-Session trailers from the session's system reminder. No
+  model names in commits or code.
+
+## Decisions
+
+- **Layering (user, 2026-12-16: "multiple confettis can be displayed together", like confettijs.org):** a design
+  is a list of confettis that all fire together, and each Fire adds a new `Round` (its own `KonfettiView` in
+  `key(id)`) on top of rounds still playing; nothing restarts. Max 12 rounds. KonfettiView reads parties only at
+  start, which is why it is one view per round.
+- "Just this one" fires only the selected confetti; Live fires everything 450 ms after the last change.
+- Export: Kotlin (`fun <name>Confetti(): List<Party>`) and JSON (`confetti-lab/1`, also the save/import format).
+  New JSON fields must have defaults.
+- No mockup was drawn for 1.0.0: the user asked for the app to be built directly.
+- Launcher icon: vector `ic_launcher_foreground.xml` (Material celebration in #FCE18A plus coloured pieces) on
+  #1E1F20, monochrome version for themed icons.
+
+## Docs and versions
+
+- README, docs/ARCHITECTURE.md, CONTRIBUTING.md, NOTICE, THIRD_PARTY_NOTICES.md, KDoc; keep them true.
+- Version only in `gradle.properties` → `appVersion` (currently **1.0.0**); versionCode = MAJOR*10000 + MINOR*100 +
+  PATCH; the build fails without a `## [x.y.z]` CHANGELOG entry. Keep README, THIRD_PARTY_NOTICES and About
+  `FEATURES` in sync. Before/after pictures of visible changes in `docs/screenshots/<x.y.z>/`.
+- CI (`.github/workflows/android.yml`): push to `main` → beta `vX.Y.Z-beta.N`; workflow_dispatch with
+  `inputs[stable]=true` or `[stable]` in the commit message → stable. The emulator smoke test
+  (`tools/emulator-smoke.sh`) runs on branches other than `main` and pushes screenshots to `ci-screenshots`.
+
+## Signing
+
+`app/signing/dev.keystore` (pkcs12, alias `dev`, password `confettilabdev`) for debug and release, so updates
+install over each other. SHA-1 `1C:94:22:4B:62:39:EC:BF:35:8B:9D:82:2B:C7:3D:9C:BD:AD:CC:26`, SHA-256
+`49:F9:F8:7C:A8:2E:1E:6B:31:E5:60:2E:04:4D:BE:56:D7:90:8D:F8:A7:55:20:85:36:AD:2F:BF:76:BF:FC:08`.
+
+## Shared code: app-common
+
+`app-common/` submodule (https://github.com/stephenjoy98/app-common), Gradle module `:common`. Change shared things
+there (theme, tiles, About parts, apps list, haptics, icons), push its `main`, then
+`git submodule update --remote app-common` here. Missing icons are made with its `tools/make_icons.py`.
