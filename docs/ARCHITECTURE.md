@@ -20,7 +20,10 @@ app-common/              Git submodule (https://github.com/stephenjoy98/app-comm
 - `Confetti`: one emitter, every knob the editor shows (origin point or line, angle, spread, speed range, damping,
   burst or stream, amount, duration, delay, lifetime, fade, shapes, strip ratio, size range, mass, colours, spin).
   `toParty()` turns it into a Konfetti `Party`; `toJson()`/`fromJson()` read and write it, with defaults for any
-  missing field.
+  missing field. Bursts avoid a Konfetti pitfall: `Emitter.max(n)` divides the duration by `n` in whole
+  milliseconds, so a burst shorter than its piece count would make pieces forever. `burstRate`/`emitMs` turn a
+  fast burst into the same pieces per second and round a slow one's time up (the Kotlin export does the same).
+  `PlayTest` runs every preset and the slider extremes through Konfetti's particle system to keep it that way.
 - `Design`: a name and a list of `Confetti`s that play together. JSON format `"format": "confetti-lab/1"`.
 - `Presets`: the starting designs in the dropdown. `Palettes`: named colour sets.
 - `Export`: `json(design)` and `kotlin(design)` (a `fun <name>Confetti(): List<Party>` ready to paste next to

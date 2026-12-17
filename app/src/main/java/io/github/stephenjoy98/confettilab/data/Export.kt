@@ -39,8 +39,12 @@ object Export {
         val colors = c.colors.joinToString { "0x%08X".format(it) }
         val start = "Position.Relative(${d(c.x)}, ${d(c.y)})"
         val position = if (c.origin == Origin.LINE) "$start.between(Position.Relative(${d(c.x2)}, ${d(c.y2)}))" else start
-        val emitter = "Emitter(duration = ${c.durationMs.coerceAtLeast(1)}, TimeUnit.MILLISECONDS)" +
-            if (c.mode == EmitMode.BURST) ".max(${c.amount})" else ".perSecond(${c.amount})"
+        val emitter = "Emitter(duration = ${c.emitMs}, TimeUnit.MILLISECONDS)" + when {
+            c.mode == EmitMode.STREAM -> ".perSecond(${c.amount.coerceAtLeast(1)})"
+            c.burstRate == null -> ".max(${c.amount.coerceAtLeast(1)})"
+            // max(n) would divide in whole milliseconds and make too many (or endless) pieces: see Confetti.burstRate.
+            else -> ".perSecond(${c.burstRate})"
+        }
         appendLine("// ${c.name}")
         appendLine("Party(")
         appendLine("    angle = ${c.angle},")

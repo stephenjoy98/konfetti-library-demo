@@ -1,5 +1,7 @@
 package io.github.stephenjoy98.confettilab.ui
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.stephenjoy98.common.haptics.Haptic
+import io.github.stephenjoy98.common.theme.effectsSpring
 import io.github.stephenjoy98.common.haptics.Haptics
 import io.github.stephenjoy98.common.haptics.rememberHaptic
 import io.github.stephenjoy98.common.haptics.tapped
@@ -87,6 +90,7 @@ fun EditorScreen(open: (Page) -> Unit) {
     val confetti = design.confettis[index]
     val rounds = rememberRounds()
     var live by rememberSaveable { mutableStateOf(true) }
+    var tappedPreview by rememberSaveable { mutableStateOf(false) }
     var exporting by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var editingColor by remember { mutableStateOf<Int?>(null) }
@@ -121,13 +125,18 @@ fun EditorScreen(open: (Page) -> Unit) {
         ) {
             ConfettiPreview(
                 rounds, confetti, MaterialTheme.colorScheme.outline, Modifier.fillMaxSize(),
-                onTap = { x, y -> haptic(Haptic.TAP); rounds.fireAt(design.confettis, x, y) },
+                onTap = { x, y -> haptic(Haptic.TAP); tappedPreview = true; rounds.fireAt(design.confettis, x, y) },
             )
-            Text(
-                "Tap anywhere to fire from there",
-                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 14.dp),
-            )
+            // A hint until the first tap, centred so it doesn't sit on a start marker in a corner.
+            androidx.compose.animation.AnimatedVisibility(
+                !tappedPreview, Modifier.align(Alignment.TopCenter).padding(top = 14.dp),
+                enter = fadeIn(effectsSpring()), exit = fadeOut(effectsSpring()),
+            ) {
+                Text(
+                    "Tap anywhere to fire from there",
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             TipIconButton(
                 R.drawable.ic_fullscreen, "Full screen", tapped { open(Page.Stage) },
                 Modifier.align(Alignment.TopEnd).padding(4.dp),

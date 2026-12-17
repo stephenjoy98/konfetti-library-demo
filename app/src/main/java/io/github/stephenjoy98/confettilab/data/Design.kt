@@ -8,6 +8,7 @@ import nl.dionsegijn.konfetti.core.models.Shape
 import nl.dionsegijn.konfetti.core.models.Size
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.math.roundToInt
 import java.util.concurrent.TimeUnit
 
 /** Where a confetti starts: one point, or anywhere along a line between two points. */
@@ -73,7 +74,6 @@ data class Confetti(
         }
     }
 
-    /** This confetti as the Konfetti [Party] the preview plays. */
     /**
      * This confetti started from ([px], [py]) instead (relative 0–1), as confetti.js does with a click: a point moves
      * there, a line keeps its length and direction with its middle there.
@@ -84,9 +84,29 @@ data class Confetti(
             copy(x = x + dx, y = y + dy, x2 = x2 + dx, y2 = y2 + dy)
         } else copy(x = px, y = py)
 
+    private val pieces: Int get() = amount.coerceAtLeast(1)
+    private val askedMs: Long get() = durationMs.toLong().coerceAtLeast(1)
+
+    /**
+     * Konfetti's `max(n)` works out the gap between pieces as `duration / n` in whole milliseconds: a burst shorter
+     * than its piece count gets a gap of 0 and Konfetti makes pieces forever (the app runs out of memory), and an
+     * uneven pair makes too many. So a fast burst (20 or more pieces a second) is given as the same number of pieces
+     * per second, and a slow one keeps `max(n)` with its time rounded up to a whole number of milliseconds per
+     * piece (under 2% longer). Null means use `max(amount)` over [emitMs].
+     */
+    val burstRate: Int?
+        get() = if (mode == EmitMode.STREAM || askedMs % pieces == 0L || pieces * 1000.0 / askedMs < 20) null
+        else (pieces * 1000.0 / askedMs).roundToInt()
+
+    /** How long the emitter runs, in milliseconds: as asked, or rounded up for a slow burst (see [burstRate]). */
+    val emitMs: Long
+        get() = if (mode == EmitMode.STREAM || burstRate != null) askedMs
+        else (askedMs + pieces - 1) / pieces * pieces
+
+    /** This confetti as the Konfetti [Party] the preview plays. */
     fun toParty(): Party {
         val start = Position.Relative(x.toDouble(), y.toDouble())
-        val emitter = Emitter(durationMs.toLong().coerceAtLeast(1), TimeUnit.MILLISECONDS)
+        val emitter = Emitter(emitMs, TimeUnit.MILLISECONDS)
         return Party(
             angle = angle,
             spread = spread,
@@ -101,7 +121,11 @@ data class Confetti(
             position = if (origin == Origin.LINE) start.between(Position.Relative(x2.toDouble(), y2.toDouble())) else start,
             delay = delayMs,
             rotation = Rotation(spin, spinSpeed, spinVariance, spin2D, spin3D),
-            emitter = if (mode == EmitMode.BURST) emitter.max(amount) else emitter.perSecond(amount),
+            emitter = when {
+                mode == EmitMode.STREAM -> emitter.perSecond(pieces)
+                burstRate == null -> emitter.max(pieces)
+                else -> emitter.perSecond(burstRate!!)
+            },
         )
     }
 

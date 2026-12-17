@@ -16,7 +16,12 @@ mkdir -p "$OUT"
 NOTES="$OUT/steps.txt"
 : > "$NOTES"
 
-note() { echo "$*" | tee -a "$NOTES"; }
+note() {
+    echo "$*" | tee -a "$NOTES"
+    # Keep the crash log from the first thing that goes missing (the app may have crashed), in case the job
+    # runs out of time before the end.
+    case "$*" in MISSING*) [ -s "$OUT/crash.txt" ] || adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null ;; esac
+}
 
 shot() {
     sleep "${2:-3}"
