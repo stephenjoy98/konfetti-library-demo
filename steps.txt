@@ -1,0 +1,71 @@
+Confetti Lab 1.0.0 on 14 (API 34)
+Performing Streamed Install
+Success
+Starting: Intent { cmp=io.github.stephenjoy98.confettilab/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.stephenjoy98.confettilab/.ui.MainActivity
+TotalTime: 6597
+WaitTime: 6727
+Complete
+dismissed a system 'not responding' dialog
+screenshot 01-editor-live
+tapped text "Fire all" at 263 948
+tapped text "Fire all" at 263 948
+tapped text "Fire all" at 263 948
+screenshot 02-layered-rounds
+tapped the preview three times
+screenshot 02b-tap-to-fire
+tapped desc "Full screen" at 964 370
+screenshot 02c-full-screen
+tapped text "Choose…" at 540 1315
+screenshot 03-presets-dropdown
+picked Fireworks
+screenshot 04-fireworks
+tapped text "Just this one" at 582 948
+screenshot 05-just-this-one
+tapped text "Where it starts" at 191 1727
+screenshot 06-where-it-starts
+tapped text "Line" at 769 1452
+screenshot 07-line-origin
+tapped text "Direction and speed" at 241 1687
+screenshot 08-dials
+tapped text "How many and how long" at 282 1338
+tapped text "Stream" at 769 1483
+screenshot 09-amount
+tapped text "Pieces" at 117 1740
+tapped text "Strips" at 698 1317
+screenshot 10-pieces
+tapped text "Palette" at 183 1675
+screenshot 11-palette-dropdown
+tapped text "Rainbow" at 201 935
+screenshot 12-colours
+tapped desc "Add a colour" at 923 1255
+screenshot 13-colour-dialog
+tapped text "Done" at 898 1864
+tapped text "Spin" at 94 1557
+screenshot 14-spin
+tapped text "Add" at 214 1076
+screenshot 15-two-confettis
+tapped text "Fire all" at 263 948
+screenshot 16-all-together
+tapped desc "Export" at 880 212
+screenshot 17-export-kotlin
+tapped text "JSON" at 779 852
+screenshot 18-export-json
+tapped text "Save" at 257 1707
+screenshot 18b-save-dialog
+tapped text "Save" at 899 1414
+tapped desc "Saved designs" at 754 212
+screenshot 19-saved
+tapped desc "Settings" at 1006 212
+screenshot 20-settings
+tapped text "Light" at 316 872
+screenshot 21-settings-light
+screenshot 22-editor-light
+tapped desc "Settings" at 1006 212
+tapped text "Dark" at 593 872
+tapped text "About Confetti Lab" at 362 2021
+screenshot 23-about
+screenshot 24-about-bottom
+No crashes
