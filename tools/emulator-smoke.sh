@@ -137,11 +137,17 @@ tap_scrolling() {
     for _ in 1 2 3 4 5; do
         adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
         if adb shell cat /sdcard/ui.xml | grep -q "$attr=\"$label\""; then
+            # Right at the bottom edge, what comes after it is still off screen: bring it up a little first.
+            local y
+            if [ "$mode" = text ]; then read -r _ y <<< "$(centre_of "$label")"; else read -r _ y <<< "$(centre_match desc "$label")"; fi
+            if [ -n "${y:-}" ] && [ "$y" -gt 1800 ]; then adb shell input swipe 540 1600 540 900 900; sleep 1.5; fi
             tap "$mode" "$label"
             return
         fi
-        adb shell input swipe 540 1700 540 700 300
-        sleep 1
+        # A slow swipe doesn't fling, so the list has stopped when the next tap lands (a tap on a moving list only
+        # stops it).
+        adb shell input swipe 540 1700 540 700 900
+        sleep 1.5
     done
     tap "$mode" "$label"
 }
@@ -205,12 +211,12 @@ shot 05-just-this-one 1
 # The controls, top to bottom.
 tap_scrolling text "Where it starts"
 shot 06-where-it-starts 2
-tap text "Line"
+tap_scrolling text "Line"
 shot 07-line-origin 2
 tap_scrolling text "Direction and speed"
 shot 08-dials 2
 tap_scrolling text "How many and how long"
-tap text "Stream"
+tap_scrolling text "Stream"
 shot 09-amount 2
 tap_scrolling text "Pieces"
 tap_scrolling text "Strips"
