@@ -203,17 +203,16 @@ fun EditorScreen(open: (Page) -> Unit) {
                                         leadingIcon = { Box(Modifier.size(12.dp).clip(CircleShape).background(Color(c.colors.firstOrNull() ?: 0xFFFFFFFF.toInt()))) },
                                     )
                                 }
-                                FilterChip(
-                                    selected = false,
-                                    onClick = tapped {
-                                        update(design.copy(confettis = design.confettis + Confetti(name = "Confetti ${design.confettis.size + 1}")))
-                                        selected = design.confettis.size
-                                    },
-                                    label = { Text("Add") },
-                                    leadingIcon = { MaterialIcon(R.drawable.ic_add, null, Modifier.size(18.dp)) },
-                                )
                             }
+                            // Add sits with the other actions so it's on screen however many chips there are.
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                TextButton(onClick = tapped {
+                                    update(design.copy(confettis = design.confettis + Confetti(name = "Confetti ${design.confettis.size + 1}")))
+                                    selected = design.confettis.size
+                                }) {
+                                    MaterialIcon(R.drawable.ic_add, null, Modifier.size(18.dp))
+                                    Text("Add", Modifier.padding(start = 6.dp))
+                                }
                                 TextButton(onClick = tapped {
                                     update(design.copy(confettis = design.confettis.toMutableList().also { it.add(index + 1, confetti.copy(name = confetti.name + " copy")) }))
                                     selected = index + 1
