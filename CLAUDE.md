@@ -36,7 +36,7 @@ page and apps list. Read heat-map's CLAUDE.md for details.
 ## Docs and versions
 
 - README, docs/ARCHITECTURE.md, CONTRIBUTING.md, NOTICE, THIRD_PARTY_NOTICES.md, KDoc; keep them true.
-- Version only in `gradle.properties` → `appVersion` (currently **1.0.0**); versionCode = MAJOR*10000 + MINOR*100 +
+- Version only in `gradle.properties` → `appVersion` (currently **1.1.0**); versionCode = MAJOR*10000 + MINOR*100 +
   PATCH; the build fails without a `## [x.y.z]` CHANGELOG entry. Keep README, THIRD_PARTY_NOTICES and About
   `FEATURES` in sync. Before/after pictures of visible changes in `docs/screenshots/<x.y.z>/`.
 - CI (`.github/workflows/android.yml`): push to `main` → beta `vX.Y.Z-beta.N`; workflow_dispatch with
@@ -54,3 +54,8 @@ install over each other. SHA-1 `1C:94:22:4B:62:39:EC:BF:35:8B:9D:82:2B:C7:3D:9C:
 `app-common/` submodule (https://github.com/stephenjoy98/app-common), Gradle module `:common`. Change shared things
 there (theme, tiles, About parts, apps list, haptics, icons), push its `main`, then
 `git submodule update --remote app-common` here. Missing icons are made with its `tools/make_icons.py`.
+- **1.1.0 (owner, 2026-12-22, mockup approved in Waypoint `docs/design/dock-everywhere-mockup.png`)**: app-common's
+  `AppDock` (Editor · Settings; home always left, Settings always right, the rest is this app's), shown on the first page and
+  on Settings; the top bar's gear is gone. What's new is app-common's short `WhatsNewSheet` (`changelog/`, this app's
+  own `data/Changelog.kt` removed). Winter theme: `ProvideSnow` in the theme, `Snowfall()` over the app,
+  `winterTile()` in Settings → Look.

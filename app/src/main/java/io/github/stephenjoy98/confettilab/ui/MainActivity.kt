@@ -1,5 +1,17 @@
 package io.github.stephenjoy98.confettilab.ui
 
+import io.github.stephenjoy98.confettilab.R
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.AnimatedVisibility
+import io.github.stephenjoy98.common.theme.spatialSpring
+import io.github.stephenjoy98.common.ui.dockInset
+import io.github.stephenjoy98.common.ui.LocalDockInset
+import io.github.stephenjoy98.common.ui.DockTab
+import io.github.stephenjoy98.common.ui.AppDock
+import io.github.stephenjoy98.common.changelog.WhatsNewSheet
 import io.github.stephenjoy98.common.ui.PredictiveBackPages
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.unit.IntOffset
@@ -40,9 +52,9 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import io.github.stephenjoy98.confettilab.BuildConfig
-import io.github.stephenjoy98.confettilab.data.Changelog
+import io.github.stephenjoy98.common.changelog.Changelog
 import io.github.stephenjoy98.confettilab.data.Prefs
-import io.github.stephenjoy98.confettilab.data.Release
+import io.github.stephenjoy98.common.changelog.Release
 import io.github.stephenjoy98.confettilab.update.UpdateWorker
 import io.github.stephenjoy98.confettilab.update.Updater
 import kotlinx.coroutines.CancellationException
@@ -96,6 +108,8 @@ class MainActivity : ComponentActivity() {
             ConfettiLabTheme {
                 Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                     App(requested.value) { requested.value = null }
+                    // The winter theme's snow falls in front of everything (app-common; off outside December to February).
+                    io.github.stephenjoy98.common.winter.Snowfall()
                 }
             }
         }
@@ -201,28 +215,51 @@ private fun App(requested: String?, onHandled: () -> Unit) {
 
     // The pages, with Material 3 expressive motion and predictive back (app-common): the back gesture shrinks the
     // page over the one it goes back to.
-    PredictiveBackPages(
-        current = stack.lastOrNull(),
-        previous = stack.getOrNull(stack.size - 2),
-        canGoBack = stack.isNotEmpty(),
-        backwards = popping,
-        onBack = ::pop,
-    ) { page ->
-        Box(Modifier.fillMaxSize()) {
-            Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-                saved.SaveableStateProvider(page?.key() ?: "home") {
-                    when (page) {
-                        null -> EditorScreen(::open)
-                        Page.Settings -> SettingsScreen(::pop, ::open)
-                        Page.About -> AboutScreen(::pop, ::open)
-                        Page.Changelog -> ChangelogScreen(::pop)
-                        Page.Features -> FeaturesScreen(::pop)
-                        Page.Updates -> UpdatesScreen(::pop)
-                        Page.Saved -> SavedScreen(::pop)
-                        Page.Stage -> StageScreen(::pop)
+    // The pages leave room at the bottom for the dock (app-common), which floats over them.
+    CompositionLocalProvider(LocalDockInset provides dockInset()) {
+        PredictiveBackPages(
+            current = stack.lastOrNull(),
+            previous = stack.getOrNull(stack.size - 2),
+            canGoBack = stack.isNotEmpty(),
+            backwards = popping,
+            onBack = ::pop,
+        ) { page ->
+            Box(Modifier.fillMaxSize()) {
+                Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+                    saved.SaveableStateProvider(page?.key() ?: "home") {
+                        when (page) {
+                            null -> EditorScreen(::open)
+                            Page.Settings -> SettingsScreen(::pop, ::open)
+                            Page.About -> AboutScreen(::pop, ::open)
+                            Page.Changelog -> ChangelogScreen(::pop)
+                            Page.Features -> FeaturesScreen(::pop)
+                            Page.Updates -> UpdatesScreen(::pop)
+                            Page.Saved -> SavedScreen(::pop)
+                            Page.Stage -> StageScreen(::pop)
+                        }
                     }
                 }
             }
+        }
+    }
+    // app-common's dock, the same in every app: Editor on the left, Settings on the right. It shows on the first page
+    // and on Settings; the pages opened from them have a back arrow instead.
+    val onSettings = stack.lastOrNull() == Page.Settings
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        AnimatedVisibility(
+            visible = stack.isEmpty() || onSettings,
+            enter = slideInVertically(spatialSpring()) { it } + fadeIn(effectsSpring()),
+            exit = slideOutVertically(spatialSpring()) { it } + fadeOut(effectsSpring()),
+        ) {
+            AppDock(
+                home = DockTab("Editor", R.drawable.ic_celebration),
+                settings = DockTab("Settings", R.drawable.ic_settings),
+                selected = if (onSettings) 1 else 0,
+                onSelect = { i ->
+                    if (i == 0) while (stack.isNotEmpty()) pop()
+                    else if (!onSettings) { while (stack.isNotEmpty()) pop(); open(Page.Settings) }
+                },
+            )
         }
     }
 

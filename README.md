@@ -19,6 +19,9 @@ tune it exactly the way you want with dials, sliders and dropdowns, and export i
   JSON. Copy it or share it as a file.
 - **Saved designs:** keep your designs, delete them, import a JSON file or paste one from the clipboard.
 - Light, Dark or System theme, colours from your wallpaper, Material 3 Expressive, vibration you can tune.
+- **Dock**: a floating dock at the bottom, the same in all my apps: Editor · Settings.
+- **Winter**: from December to February snow falls over the pages and settles on the cards (Settings → Look →
+  Winter turns it off or on).
 
 ## Privacy
 

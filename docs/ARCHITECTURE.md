@@ -72,3 +72,11 @@ REJECT for a file that isn't a design.
 - `tools/emulator-smoke.sh`: CI installs the app on an emulator, fires layered rounds, opens every dropdown, dial
   group, the export sheet, Saved designs, Settings and About, and pushes screenshots to the `ci-screenshots` branch.
   Keep its tap labels in step with the UI text.
+
+## Dock, What's new and winter (1.1.0)
+
+The first page and Settings share app-common's `AppDock` (home tab on the left, Settings on the right, as in every
+app), drawn by `MainActivity` over the page stack; pages leave `LocalDockInset` free at the bottom. What's new after
+an update is app-common's short `WhatsNewSheet`, reading the bundled CHANGELOG.md with app-common's `Changelog`.
+The winter theme is app-common's `winter` package: `ProvideSnow` in the theme, `Snowfall()` over the app and
+`winterTile()` in Settings → Look.
