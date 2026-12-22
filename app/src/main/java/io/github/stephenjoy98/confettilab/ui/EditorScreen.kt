@@ -1,5 +1,6 @@
 package io.github.stephenjoy98.confettilab.ui
 
+import io.github.stephenjoy98.common.ui.LocalDockInset
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -114,7 +115,6 @@ fun EditorScreen(open: (Page) -> Unit) {
             Text("Confetti Lab", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             TipIconButton(R.drawable.ic_inventory_2, "Saved designs", tapped { open(Page.Saved) })
             TipIconButton(R.drawable.ic_ios_share, "Export", tapped { exporting = true })
-            TipIconButton(R.drawable.ic_settings, "Settings", tapped { open(Page.Settings) })
         }
 
         // The stage: a fixed preview above the scrolling controls.
@@ -243,7 +243,7 @@ fun EditorScreen(open: (Page) -> Unit) {
             item { LookGroup(confetti, ::change) }
             item { ColourGroup(confetti, ::change, onEdit = { editingColor = it }) }
             item { SpinGroup(confetti, ::change) }
-            item { Spacer(Modifier.navigationBarsPadding().height(32.dp)) }
+            item { Spacer(Modifier.height(32.dp + LocalDockInset.current)) } // clear of the dock (app-common)
         }
     }
 

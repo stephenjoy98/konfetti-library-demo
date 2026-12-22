@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat
 import io.github.stephenjoy98.confettilab.BuildConfig
 import io.github.stephenjoy98.confettilab.R
 import io.github.stephenjoy98.confettilab.data.Prefs
-import io.github.stephenjoy98.confettilab.data.SemVer
+import io.github.stephenjoy98.common.changelog.SemVer
 import io.github.stephenjoy98.confettilab.data.UpdateFrequency
 import io.github.stephenjoy98.confettilab.ui.MainActivity
 import kotlinx.coroutines.Dispatchers
