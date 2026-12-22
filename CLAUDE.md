@@ -58,4 +58,4 @@ there (theme, tiles, About parts, apps list, haptics, icons), push its `main`, t
   `AppDock` (Editor · Settings; home always left, Settings always right, the rest is this app's), shown on the first page and
   on Settings; the top bar's gear is gone. What's new is app-common's short `WhatsNewSheet` (`changelog/`, this app's
   own `data/Changelog.kt` removed). Winter theme: `ProvideSnow` in the theme, `Snowfall()` over the app,
-  `winterTile()` in Settings → Look.
+  `winterTile()` in Settings → Appearance.

@@ -7,7 +7,7 @@ All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org
 ### Added
 
 - A winter theme: snow falls slowly in front of the pages and settles in a drift of its own on top of every card,
-  chip and button. It's on by itself from December to February; Settings → Look → Winter turns it off or on.
+  chip and button. It's on by itself from December to February; Settings → Appearance → Winter turns it off or on.
 
 ### Changed
 
