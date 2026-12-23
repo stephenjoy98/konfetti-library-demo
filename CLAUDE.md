@@ -36,7 +36,7 @@ page and apps list. Read heat-map's CLAUDE.md for details.
 ## Docs and versions
 
 - README, docs/ARCHITECTURE.md, CONTRIBUTING.md, NOTICE, THIRD_PARTY_NOTICES.md, KDoc; keep them true.
-- Version only in `gradle.properties` → `appVersion` (currently **1.2.0**); versionCode = MAJOR*10000 + MINOR*100 +
+- Version only in `gradle.properties` → `appVersion` (currently **1.3.0**); versionCode = MAJOR*10000 + MINOR*100 +
   PATCH; the build fails without a `## [x.y.z]` CHANGELOG entry. Keep README, THIRD_PARTY_NOTICES and About
   `FEATURES` in sync. Before/after pictures of visible changes in `docs/screenshots/<x.y.z>/`.
 - CI (`.github/workflows/android.yml`): push to `main` → beta `vX.Y.Z-beta.N`; workflow_dispatch with
@@ -62,3 +62,5 @@ there (theme, tiles, About parts, apps list, haptics, icons), push its `main`, t
 - **1.2.0, the settings tree (user, 2026-12-23: "Build the settings tree as you suggested, have the same sequence, settings
   names and icons")**: app-common's `SettingsTree`, mockups there in `docs/design/settings-tree-1.png` and `-2.png`. New
   settings go inside a section's page, never on the first one.
+- **1.3.0 (user, 2026-12-23)**: no Vibration switch in Look and feel any more ("Remove the vibration buttons"); the buzzing stays and
+  follows the phone's touch feedback.

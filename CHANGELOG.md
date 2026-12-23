@@ -2,6 +2,13 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.3.0] - 2026-12-23
+
+### Removed
+
+- The Vibration switch in Look and feel. Buttons and switches always give their buzz now, unless touch feedback is off in your
+  phone's own settings.
+
 ## [1.2.0] - 2026-12-23
 
 ### Changed

@@ -18,7 +18,7 @@ tune it exactly the way you want with dials, sliders and dropdowns, and export i
 - **Export:** Kotlin (`fun myConfetti(): List<Party>`, paste it next to `KonfettiView(parties = myConfetti())`) or
   JSON. Copy it or share it as a file.
 - **Saved designs:** keep your designs, delete them, import a JSON file or paste one from the clipboard.
-- Light, Dark or System theme, colours from your wallpaper, Material 3 Expressive, vibration you can tune.
+- Light, Dark or System theme, colours from your wallpaper, Material 3 Expressive, a different vibration for each kind of action.
 - **Dock**: a floating dock at the bottom, the same in all my apps: Editor · Settings.
 - **Settings**: one short page of sections, each with a page of its own, in the same order in all my apps: Look and feel,
   Updates, About.
