@@ -232,8 +232,10 @@ tap_scrolling text "Spin"
 shot 14-spin 2
 
 # Several confettis together: back to the top of the controls, add one, then fire them all.
-to_top() { for _ in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 1300 540 2200 200; done; sleep 1; }
+# (x = 20 is the margin beside the cards: a dial or slider under the finger takes the drag, and the page stays put.)
+to_top() { for _ in 1 2 3 4 5 6 7 8; do adb shell input swipe 20 1300 20 2200 200; done; sleep 2; }
 to_top
+shot 14b-back-at-the-top 1
 tap_scrolling text "Add"
 shot 15-two-confettis 2
 tap text "Fire all"
@@ -259,13 +261,19 @@ back
 # Settings, the light theme, About.
 tap desc "Settings"
 shot 20-settings 3
+tap text "Look and feel"
+shot 20b-look 2
 tap text "Light"
-shot 21-settings-light 2
+shot 21-look-light 2
+back
+shot 21b-settings-light 2
 back
 shot 22-editor-light 3
 tap desc "Settings"
+tap text "Look and feel"
 tap text "Dark"
 sleep 1
+back
 tap_scrolling text "About Confetti Lab"
 shot 23-about 4
 adb shell input swipe 540 1700 540 400 300
@@ -280,6 +288,7 @@ adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
 sleep 3
 shot 90-home-dock 2
 tap desc "Settings"
+tap text "Look and feel"
 tap_scrolling text "Winter"
 shot 91-winter-switched 2
 tap_scrolling text "Winter"

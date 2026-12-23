@@ -2,6 +2,14 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.2.0] - 2026-12-23
+
+### Changed
+
+- **Settings is one short page** of sections instead of a long list, in the same order in all my apps: Look and feel first, and
+  Updates and About last. Nothing was removed.
+- Look and feel has the theme, the colours, winter and the vibration together.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added

@@ -69,6 +69,7 @@ import kotlinx.coroutines.launch
  */
 sealed interface Page {
     data object Settings : Page
+    data object Look : Page
     data object About : Page
     data object Changelog : Page
     data object Features : Page
@@ -82,6 +83,7 @@ sealed interface Page {
 
     fun key(): String = when (this) {
         Settings -> "settings"
+        Look -> "look"
         About -> "about"
         Changelog -> "changelog"
         Features -> "features"
@@ -92,7 +94,7 @@ sealed interface Page {
 
     companion object {
         fun fromKey(key: String): Page? =
-            listOf(Settings, About, Changelog, Features, Updates, Saved, Stage).firstOrNull { it.key() == key }
+            listOf(Settings, Look, About, Changelog, Features, Updates, Saved, Stage).firstOrNull { it.key() == key }
     }
 }
 
@@ -230,6 +232,7 @@ private fun App(requested: String?, onHandled: () -> Unit) {
                         when (page) {
                             null -> EditorScreen(::open)
                             Page.Settings -> SettingsScreen(::pop, ::open)
+                            Page.Look -> LookScreen(::pop)
                             Page.About -> AboutScreen(::pop, ::open)
                             Page.Changelog -> ChangelogScreen(::pop)
                             Page.Features -> FeaturesScreen(::pop)
