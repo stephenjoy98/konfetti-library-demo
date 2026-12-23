@@ -259,13 +259,19 @@ back
 # Settings, the light theme, About.
 tap desc "Settings"
 shot 20-settings 3
+tap text "Look and feel"
+shot 20b-look 2
 tap text "Light"
-shot 21-settings-light 2
+shot 21-look-light 2
+back
+shot 21b-settings-light 2
 back
 shot 22-editor-light 3
 tap desc "Settings"
+tap text "Look and feel"
 tap text "Dark"
 sleep 1
+back
 tap_scrolling text "About Confetti Lab"
 shot 23-about 4
 adb shell input swipe 540 1700 540 400 300
@@ -280,6 +286,7 @@ adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
 sleep 3
 shot 90-home-dock 2
 tap desc "Settings"
+tap text "Look and feel"
 tap_scrolling text "Winter"
 shot 91-winter-switched 2
 tap_scrolling text "Winter"
