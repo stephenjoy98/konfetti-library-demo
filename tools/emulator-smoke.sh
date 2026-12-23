@@ -232,8 +232,10 @@ tap_scrolling text "Spin"
 shot 14-spin 2
 
 # Several confettis together: back to the top of the controls, add one, then fire them all.
-to_top() { for _ in 1 2 3 4 5 6 7 8; do adb shell input swipe 540 1300 540 2200 200; done; sleep 1; }
+# (x = 490 is the gap between the two dials: a dial under the finger takes the drag, and the page stays where it is.)
+to_top() { for _ in 1 2 3 4 5 6 7 8; do adb shell input swipe 490 1300 490 2200 200; done; sleep 2; }
 to_top
+shot 14b-back-at-the-top 1
 tap_scrolling text "Add"
 shot 15-two-confettis 2
 tap text "Fire all"
