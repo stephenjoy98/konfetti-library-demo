@@ -2,6 +2,14 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.5.0] - 2026-12-28
+
+### Changed
+
+- **An update's notes are easier to read**: they're in a box of their own with a scrollbar, with proper bullets and bold.
+  Dragging them scrolls only the notes, not the page or the card around them.
+- Snow that slides off the cards breaks into clumps of all sizes.
+
 ## [1.4.0] - 2026-12-28
 
 ### Added

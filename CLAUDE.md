@@ -36,7 +36,7 @@ page and apps list. Read heat-map's CLAUDE.md for details.
 ## Docs and versions
 
 - README, docs/ARCHITECTURE.md, CONTRIBUTING.md, NOTICE, THIRD_PARTY_NOTICES.md, KDoc; keep them true.
-- Version only in `gradle.properties` → `appVersion` (currently **1.4.0**); versionCode = MAJOR*10000 + MINOR*100 +
+- Version only in `gradle.properties` → `appVersion` (currently **1.5.0**); versionCode = MAJOR*10000 + MINOR*100 +
   PATCH; the build fails without a `## [x.y.z]` CHANGELOG entry. Keep README, THIRD_PARTY_NOTICES and About
   `FEATURES` in sync. Before/after pictures of visible changes in `docs/screenshots/<x.y.z>/`.
 - CI (`.github/workflows/android.yml`): push to `main` → beta `vX.Y.Z-beta.N`; workflow_dispatch with
@@ -67,3 +67,5 @@ there (theme, tiles, About parts, apps list, haptics, icons), push its `main`, t
 - **1.4.0 (user, 2026-12-28: "Use the confetti app for testing as it is the lightest app")**: app-common's new winter snow
   (tilt, piles that grow, sliding off past 60°) is tried here first. The smoke test tilts the emulator with `adb emu sensor set
   acceleration`, with Android's animations on, and records it in snow.mp4.
+- **1.5.0 (user, 2026-12-28)**: app-common's `UpdateNotes` is tried here first. The smoke test is offered a made-up update by
+  `tools/fake_releases.py` (debug builds read the system property `debug.confettilab.releases`, `TestReleases.kt`).

@@ -302,6 +302,39 @@ shot 94-whats-new-all 3
 tap text "Got it"
 shot 95-after-whats-new 2
 
+# 1.5.0 (2026-12-28): an update's notes in a box that scrolls. A made-up GitHub offers a newer version; dragging the notes
+# has to move only them: the sheet stays, and so does the page's large title.
+python3 -I tools/fake_releases.py 8091 > "$OUT/releases.txt" 2>&1 &
+RELEASES=$!
+adb shell setprop debug.confettilab.releases http://10.0.2.2:8091/releases
+adb shell am force-stop "$PKG"; sleep 1
+adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
+shot 95a-update-sheet 6
+drag_notes() {
+    local xy
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+    xy=$(adb shell cat /sdcard/ui.xml | python3 -I -c "
+import re, sys
+m = re.search(r'text=\"A made-up update[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]', sys.stdin.read())
+if m: print((int(m[1]) + int(m[3])) // 2, int(m[4]))
+")
+    [ -n "$xy" ] || { note "MISSING the update notes ($1)"; return; }
+    # shellcheck disable=SC2086
+    set -- $xy
+    for _ in 1 2 3; do adb shell input swipe "$1" "$(($2 + 250))" "$1" "$(($2 - 50))" 400; done
+}
+drag_notes sheet
+shot 95b-update-sheet-scrolled 2
+tap text "Later"
+sleep 1
+tap desc "Settings"
+tap text "Updates"
+shot 95c-updates-page 3
+drag_notes page
+shot 95d-updates-page-scrolled 2
+kill "$RELEASES" 2> /dev/null
+adb shell setprop debug.confettilab.releases '""'
+
 # 1.4.0 (2026-12-28): the winter snow, which only moves with Android's animations on. Upright it piles up, at 30 degrees
 # it falls to the left, past 60 it slides off the cards, and upright again it starts over. snow.mp4 shows the tilting.
 hold() { adb emu sensor set acceleration "$1" > /dev/null; }
@@ -309,7 +342,9 @@ adb shell settings put global animator_duration_scale 1
 adb shell settings put system accelerometer_rotation 0
 hold 0:9.8:0
 adb shell am force-stop "$PKG"; sleep 1
-adb shell am start -W -n "$PKG/.ui.MainActivity" --es open settings > /dev/null
+adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
+sleep 3
+tap desc "Settings"
 shot 96-snow-little 4
 shot 97-snow-piled-up 60
 adb shell screenrecord --time-limit 25 --bit-rate 6000000 /sdcard/snow.mp4 &

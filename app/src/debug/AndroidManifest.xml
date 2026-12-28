@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Plain http, for the made-up GitHub releases the emulator test uses (tools/fake_releases.py). -->
+    <application android:usesCleartextTraffic="true">
+        <provider android:name=".update.TestReleases" android:authorities="${applicationId}.testreleases" android:exported="false" />
+    </application>
+</manifest>
