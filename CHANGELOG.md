@@ -2,6 +2,23 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.6.0] - 2026-12-28
+
+### Added
+
+- **Sliders and dials can be felt**: a soft tick for each notch as you drag, and a knock at either end.
+- **Confetti can be felt too**: a pop when it bursts, then a patter that dies away.
+
+### Changed
+
+- **Clearer vibrations**: good news rises, what matters is stronger than what comes often, and quick ticks no longer run
+  together. Phones without fine vibration get their own short clicks instead of a buzz.
+
+### Fixed
+
+- Choosing how often to update, a message's button and swiping a message away weren't felt.
+- Picking a preset was felt twice.
+
 ## [1.5.0] - 2026-12-28
 
 ### Changed

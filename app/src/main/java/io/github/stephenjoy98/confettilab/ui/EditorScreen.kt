@@ -126,7 +126,7 @@ fun EditorScreen(open: (Page) -> Unit) {
         ) {
             ConfettiPreview(
                 rounds, confetti, MaterialTheme.colorScheme.outline, Modifier.fillMaxSize(),
-                onTap = { x, y -> haptic(Haptic.TAP); tappedPreview = true; rounds.fireAt(design.confettis, x, y) },
+                onTap = { x, y -> haptic(Haptic.BURST); tappedPreview = true; rounds.fireAt(design.confettis, x, y) },
             )
             // A hint until the first tap, centred so it doesn't sit on a start marker in a corner.
             androidx.compose.animation.AnimatedVisibility(
@@ -147,7 +147,7 @@ fun EditorScreen(open: (Page) -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Button(onClick = { haptic(Haptic.CONFIRM); rounds.fire(design.confettis) }) {
+                Button(onClick = { haptic(Haptic.BURST); rounds.fire(design.confettis) }) {
                     MaterialIcon(R.drawable.ic_celebration, null, Modifier.size(18.dp))
                     Text("Fire all", Modifier.padding(start = 8.dp))
                 }
@@ -167,7 +167,7 @@ fun EditorScreen(open: (Page) -> Unit) {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Dropdown(
                                 "Start from a preset", Presets.all, null, { "${it.name} · ${it.confettis.size} confetti" + if (it.confettis.size == 1) "" else "s" },
-                                onPick = { selected = 0; update(it); haptic(Haptic.DONE) }, placeholder = "Choose…",
+                                onPick = { selected = 0; update(it) }, placeholder = "Choose…",
                             )
                             AppTextField(
                                 value = design.name, onValueChange = { update(design.copy(name = it)) },

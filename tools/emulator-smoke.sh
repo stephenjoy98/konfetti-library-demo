@@ -157,6 +157,8 @@ note "Confetti Lab $VERSION on $(adb shell getprop ro.build.version.release | tr
 # -g grants the runtime permissions it asks for (notifications).
 adb install -r -g "$APK" | tee -a "$NOTES"
 
+# The haptics engine says what it plays, as an emulator can't be felt.
+adb shell setprop log.tag.Haptics VERBOSE
 adb logcat -c
 adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/run.mp4 &
 REC=$!
@@ -211,10 +213,15 @@ shot 05-just-this-one 1
 # The controls, top to bottom.
 tap_scrolling text "Where it starts"
 shot 06-where-it-starts 2
+# Drag a slider to its end, slowly: ticks on the way and a knock there.
+read -r sx sy <<< "$(centre_match desc 'Across')"
+if [ -n "${sx:-}" ]; then adb shell input swipe "$sx" "$sy" $((sx + 520)) "$sy" 1500; note "dragged the slider"; else note "MISSING the Across slider"; fi
 tap_scrolling text "Line"
 shot 07-line-origin 2
 tap_scrolling text "Direction and speed"
 shot 08-dials 2
+read -r sx sy <<< "$(centre_match desc 'Spread')"
+if [ -n "${sx:-}" ]; then adb shell input swipe $((sx + 120)) "$sy" $((sx - 40)) $((sy + 110)) 1200; note "turned the dial"; else note "MISSING the Spread dial"; fi
 tap_scrolling text "How many and how long"
 tap_scrolling text "Stream"
 shot 09-amount 2
@@ -373,6 +380,8 @@ sleep 3
 adb pull /sdcard/run.mp4 "$OUT/run.mp4" > /dev/null 2>&1 || note "no screen recording"
 
 adb logcat -d > "$OUT/logcat.txt"
+note "haptics played: $(grep -o 'Haptics *: .*' "$OUT/logcat.txt" | sed 's/.*: //' | tr -d '\r' | sort | uniq -c | awk '{printf "%s x%s, ", $2, $1}')"
+for kind in BURST STEP EDGE DROP SELECT TAP; do grep -q "Haptics *: $kind" "$OUT/logcat.txt" || note "MISSING haptic $kind"; done
 adb logcat -d -b crash > "$OUT/crash.txt"
 rm -f "$OUT/.ui.xml"
 

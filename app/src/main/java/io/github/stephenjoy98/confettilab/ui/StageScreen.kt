@@ -57,7 +57,7 @@ fun StageScreen(onBack: () -> Unit) {
         // Drawn over the text so the confetti falls in front of it, and catches every tap outside the buttons.
         ConfettiPreview(
             rounds, null, MaterialTheme.colorScheme.outline, Modifier.fillMaxSize(),
-            onTap = { x, y -> haptic(Haptic.TAP); rounds.fireAt(design.confettis, x, y) },
+            onTap = { x, y -> haptic(Haptic.BURST); rounds.fireAt(design.confettis, x, y) },
         )
         TipIconButton(
             R.drawable.ic_fullscreen_exit, "Leave full screen", tapped { onBack() },
@@ -67,7 +67,7 @@ fun StageScreen(onBack: () -> Unit) {
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         ) {
-            Button(onClick = { haptic(Haptic.CONFIRM); rounds.fire(design.confettis) }) {
+            Button(onClick = { haptic(Haptic.BURST); rounds.fire(design.confettis) }) {
                 MaterialIcon(R.drawable.ic_celebration, null, Modifier.size(18.dp))
                 Text("Fire all", Modifier.padding(start = 8.dp))
             }
