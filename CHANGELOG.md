@@ -8,7 +8,11 @@ All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org
 
 - **An update's notes are easier to read**: they're in a box of their own with a scrollbar, with proper bullets and bold.
   Dragging them scrolls only the notes, not the page or the card around them.
-- Snow that slides off the cards breaks into clumps of all sizes.
+- **Snow slides off the cards in one piece** when you tilt the phone, and breaks up as it drops off the end.
+
+### Fixed
+
+- Thin white lines were left in a card's top corners after its snow had slid off.
 
 ## [1.4.0] - 2026-12-28
 
