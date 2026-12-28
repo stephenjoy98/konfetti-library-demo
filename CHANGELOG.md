@@ -13,6 +13,8 @@ All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org
 
 - **Clearer vibrations**: good news rises, what matters is stronger than what comes often, and quick ticks no longer run
   together. Phones without fine vibration get their own short clicks instead of a buzz.
+- **Snow moves more like snow** when you tilt the phone far: part of it slides along the card and part of it crumbles and
+  falls. Tilt the other way halfway through and all of it turns round. Hold the phone upright and what's left stays.
 
 ### Fixed
 

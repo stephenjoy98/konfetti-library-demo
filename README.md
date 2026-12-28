@@ -23,7 +23,7 @@ tune it exactly the way you want with dials, sliders and dropdowns, and export i
 - **Settings**: one short page of sections, each with a page of its own, in the same order in all my apps: Look and feel,
   Updates, About.
 - **Winter**: from December to February snow falls over the pages and piles up slowly on the cards. It follows the
-  phone's tilt, and slides off past 60° (Settings → Look and feel → Winter turns it off or on).
+  phone's tilt, and slides and tumbles off past 60° (Settings → Look and feel → Winter turns it off or on).
 
 ## Privacy
 

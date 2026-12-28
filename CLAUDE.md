@@ -69,5 +69,5 @@ there (theme, tiles, About parts, apps list, haptics, icons), push its `main`, t
   acceleration`, with Android's animations on, and records it in snow.mp4.
 - **1.5.0 (user, 2026-12-28)**: app-common's `UpdateNotes` is tried here first. The smoke test is offered a made-up update by
   `tools/fake_releases.py` (debug builds read the system property `debug.confettilab.releases`, `TestReleases.kt`).
-- **1.6.0 (user, 2026-12-28)**: app-common's new haptics (its docs/HAPTICS.md) are tried here first. The smoke test drags a slider
+- **1.6.0 (user, 2026-12-28)**: app-common's new haptics (its docs/HAPTICS.md) and its snow that slides, falls and turns with the phone are tried here first. The smoke test drags a slider
   and a dial and lists what was played under "haptics played" in steps.txt (`setprop log.tag.Haptics VERBOSE`).

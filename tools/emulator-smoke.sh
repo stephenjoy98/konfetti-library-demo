@@ -352,7 +352,7 @@ kill "$RELEASES" 2> /dev/null
 adb shell setprop debug.confettilab.releases '""'
 
 # 1.4.0 (2026-12-28): the winter snow, which only moves with Android's animations on. Upright it piles up, at 30 degrees
-# it falls to the left, past 60 it slides off the cards, and upright again it starts over. snow.mp4 shows the tilting.
+# it falls to the left, past 60 part slides off the cards and part falls, and upright again it starts over. snow.mp4 shows the tilting.
 hold() { adb emu sensor set acceleration "$1" > /dev/null; }
 adb shell settings put global animator_duration_scale 1
 adb shell settings put system accelerometer_rotation 0
@@ -369,6 +369,10 @@ sleep 2
 hold 4.9:8.49:0
 shot 98-snow-tilted-30 5
 hold 9.2:3.35:0
+sleep 1
+# Halfway through, over to the other side: what slides and what falls turns round.
+hold -9.2:3.35:0
+shot 98b-snow-turning 0.4
 shot 99-snow-slid-off 6
 hold 0:9.8:0
 shot 99b-snow-upright-again 6
