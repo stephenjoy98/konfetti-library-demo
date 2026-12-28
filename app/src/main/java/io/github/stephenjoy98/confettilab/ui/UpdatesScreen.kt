@@ -1,5 +1,7 @@
 package io.github.stephenjoy98.confettilab.ui
 
+import io.github.stephenjoy98.common.haptics.tapped
+import io.github.stephenjoy98.common.haptics.Haptic
 import io.github.stephenjoy98.common.haptics.*
 import android.content.Intent
 import android.net.Uri
@@ -186,10 +188,13 @@ fun UpdatesScreen(onBack: () -> Unit) {
                     tile {
                         Row(
                             Modifier.fillMaxWidth()
-                                .selectable(selected = frequency == f, role = Role.RadioButton) {
-                                    Prefs.setUpdateFrequency(f)
-                                    scope.launch { Updater.check(context) }
-                                }
+                                .selectable(
+                                    selected = frequency == f, role = Role.RadioButton,
+                                    onClick = tapped(Haptic.SELECT) {
+                                        Prefs.setUpdateFrequency(f)
+                                        scope.launch { Updater.check(context) }
+                                    },
+                                )
                                 .padding(horizontal = 16.dp, vertical = 14.dp),
                             verticalAlignment = Alignment.Top,
                         ) {

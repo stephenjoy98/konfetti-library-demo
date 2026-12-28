@@ -78,7 +78,7 @@ private val FEATURES = listOf(
     R.drawable.ic_layers to "Several bursts at once, each with its own settings, with presets to start from",
     R.drawable.ic_ios_share to "Export a design as Kotlin code to paste into an app, or as a JSON file to import again",
     R.drawable.ic_inventory_2 to "Save your designs on the phone and open them again",
-    R.drawable.ic_touch_app to "A different vibration for each kind of action: tap, choose, switch, done, warning, failed, finished",
+    R.drawable.ic_touch_app to "A different vibration for each kind of action: tap, choose, switch, done, warning, failed, a slider's notches, confetti bursting",
     R.drawable.ic_palette to "Light and dark themes, colours from your wallpaper, and Material expressive",
     R.drawable.ic_open_in_new to "Lists my other apps: open the ones you have, read about and install the others",
     R.drawable.ic_system_update to "Updates itself from GitHub releases: stable, new features only, or beta, by hand or automatically",

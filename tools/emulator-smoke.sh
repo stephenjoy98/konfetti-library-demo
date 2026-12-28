@@ -157,6 +157,8 @@ note "Confetti Lab $VERSION on $(adb shell getprop ro.build.version.release | tr
 # -g grants the runtime permissions it asks for (notifications).
 adb install -r -g "$APK" | tee -a "$NOTES"
 
+# The haptics engine says what it plays, as an emulator can't be felt.
+adb shell setprop log.tag.Haptics VERBOSE
 adb logcat -c
 adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/run.mp4 &
 REC=$!
@@ -213,8 +215,15 @@ tap_scrolling text "Where it starts"
 shot 06-where-it-starts 2
 tap_scrolling text "Line"
 shot 07-line-origin 2
+# Drag a slider to its end, slowly: ticks on the way and a knock there. (Not one at the bottom of the screen, where a swipe
+# sideways belongs to Android.)
+read -r sx sy <<< "$(centre_match desc 'From, across')"
+if [ -n "${sx:-}" ]; then adb shell input swipe "$sx" "$sy" $((sx + 520)) "$sy" 1500; note "dragged the slider"; else note "MISSING the From, across slider"; fi
+shot 07b-slider-dragged 1
 tap_scrolling text "Direction and speed"
 shot 08-dials 2
+read -r sx sy <<< "$(centre_match desc 'Direction')"
+if [ -n "${sx:-}" ]; then adb shell input swipe $((sx + 120)) "$sy" $((sx - 40)) $((sy + 110)) 1200; note "turned the dial"; else note "MISSING the Direction dial"; fi
 tap_scrolling text "How many and how long"
 tap_scrolling text "Stream"
 shot 09-amount 2
@@ -345,7 +354,7 @@ kill "$RELEASES" 2> /dev/null
 adb shell setprop debug.confettilab.releases '""'
 
 # 1.4.0 (2026-12-28): the winter snow, which only moves with Android's animations on. Upright it piles up, at 30 degrees
-# it falls to the left, past 60 it slides off the cards, and upright again it starts over. snow.mp4 shows the tilting.
+# it falls to the left, past 60 part slides off the cards and part falls, and upright again it starts over. snow.mp4 shows the tilting.
 hold() { adb emu sensor set acceleration "$1" > /dev/null; }
 adb shell settings put global animator_duration_scale 1
 adb shell settings put system accelerometer_rotation 0
@@ -362,6 +371,10 @@ sleep 2
 hold 4.9:8.49:0
 shot 98-snow-tilted-30 5
 hold 9.2:3.35:0
+sleep 1
+# Halfway through, over to the other side: what slides and what falls turns round.
+hold -9.2:3.35:0
+shot 98b-snow-turning 0.4
 shot 99-snow-slid-off 6
 hold 0:9.8:0
 shot 99b-snow-upright-again 6
@@ -373,6 +386,8 @@ sleep 3
 adb pull /sdcard/run.mp4 "$OUT/run.mp4" > /dev/null 2>&1 || note "no screen recording"
 
 adb logcat -d > "$OUT/logcat.txt"
+note "haptics played: $(grep -o 'Haptics *: .*' "$OUT/logcat.txt" | sed 's/.*: //' | tr -d '\r' | sort | uniq -c | awk '{printf "%s x%s, ", $2, $1}')"
+for kind in BURST STEP EDGE DROP SELECT TAP; do grep -q "Haptics *: $kind" "$OUT/logcat.txt" || note "MISSING haptic $kind"; done
 adb logcat -d -b crash > "$OUT/crash.txt"
 rm -f "$OUT/.ui.xml"
 

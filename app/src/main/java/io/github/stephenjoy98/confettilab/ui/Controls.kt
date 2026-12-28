@@ -40,6 +40,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.stephenjoy98.common.haptics.slidRange
+import io.github.stephenjoy98.common.haptics.slid
+import io.github.stephenjoy98.common.haptics.rememberNotches
 import io.github.stephenjoy98.common.ui.fieldColor
 import io.github.stephenjoy98.common.ui.AppTextField
 import io.github.stephenjoy98.common.haptics.Haptic
@@ -90,15 +93,14 @@ fun LabeledSlider(
     onChange: (Float) -> Unit,
     steps: Int = 0,
 ) {
-    val haptic = rememberHaptic()
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
             Text(format(value), style = MaterialTheme.typography.labelLarge, color = tileSubtitleColor())
         }
         Slider(
-            value = value.coerceIn(range), onValueChange = onChange, valueRange = range, steps = steps,
-            onValueChangeFinished = { haptic(Haptic.SELECT) },
+            value = value.coerceIn(range), valueRange = range, steps = steps,
+            onValueChange = slid(value, range, if (steps > 0) steps + 1 else 20, onChange),
             modifier = Modifier.semantics { contentDescription = label },
         )
     }
@@ -114,7 +116,6 @@ fun LabeledRange(
     format: (Float) -> String,
     onChange: (Float, Float) -> Unit,
 ) {
-    val haptic = rememberHaptic()
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
@@ -122,9 +123,8 @@ fun LabeledRange(
         }
         RangeSlider(
             value = low.coerceIn(range)..high.coerceIn(range),
-            onValueChange = { onChange(it.start, it.endInclusive) },
+            onValueChange = slidRange(low.coerceIn(range)..high.coerceIn(range), range) { onChange(it.start, it.endInclusive) },
             valueRange = range,
-            onValueChangeFinished = { haptic(Haptic.SELECT) },
             modifier = Modifier.semantics { contentDescription = label },
         )
     }
@@ -181,6 +181,8 @@ fun AngleDial(label: String, degrees: Int, onChange: (Int) -> Unit, arc: Int? = 
     val track = MaterialTheme.colorScheme.outlineVariant
     val accent = MaterialTheme.colorScheme.primary
     val wedge = MaterialTheme.colorScheme.primaryContainer
+    // A tick every 15 degrees.
+    val felt = rememberNotches(24, round = true)
     fun angleAt(o: Offset, w: Float, h: Float): Int {
         val a = Math.toDegrees(atan2((o.y - h / 2).toDouble(), (o.x - w / 2).toDouble()))
         val deg = ((a + 360) % 360)
@@ -194,8 +196,10 @@ fun AngleDial(label: String, degrees: Int, onChange: (Int) -> Unit, arc: Int? = 
                     detectTapGestures { latest(angleAt(it, this.size.width.toFloat(), this.size.height.toFloat())); haptic(Haptic.SELECT) }
                 }
                 .pointerInput(Unit) {
-                    detectDragGestures(onDragEnd = { haptic(Haptic.SELECT) }) { change, _ ->
-                        latest(angleAt(change.position, this.size.width.toFloat(), this.size.height.toFloat()))
+                    detectDragGestures(onDragStart = { felt.reset() }, onDragEnd = { haptic(Haptic.DROP) }) { change, _ ->
+                        val deg = angleAt(change.position, this.size.width.toFloat(), this.size.height.toFloat())
+                        felt.at(deg / 360f)
+                        latest(deg)
                     }
                 },
             contentAlignment = Alignment.Center,
@@ -233,6 +237,7 @@ fun AmountDial(label: String, value: Int, max: Int, onChange: (Int) -> Unit, uni
     val haptic = rememberHaptic()
     val latest by rememberUpdatedState(onChange)
     val current by rememberUpdatedState(value)
+    val felt = rememberNotches(24)
     val track = MaterialTheme.colorScheme.outlineVariant
     val accent = MaterialTheme.colorScheme.primary
     fun valueAt(o: Offset, w: Float, h: Float): Int {
@@ -250,10 +255,10 @@ fun AmountDial(label: String, value: Int, max: Int, onChange: (Int) -> Unit, uni
                     detectTapGestures { latest(valueAt(it, this.size.width.toFloat(), this.size.height.toFloat())); haptic(Haptic.SELECT) }
                 }
                 .pointerInput(max) {
-                    detectDragGestures(onDragEnd = { haptic(Haptic.SELECT) }) { change, _ ->
+                    detectDragGestures(onDragStart = { felt.reset() }, onDragEnd = { haptic(Haptic.DROP) }) { change, _ ->
                         val v = valueAt(change.position, this.size.width.toFloat(), this.size.height.toFloat())
                         // Dragging past the top doesn't wrap from full to empty (or back) in one jump.
-                        if (kotlin.math.abs(v - current) < max / 2) latest(v)
+                        if (kotlin.math.abs(v - current) < max / 2) { felt.at(v / max.toFloat()); latest(v) }
                     }
                 },
             contentAlignment = Alignment.Center,

@@ -61,8 +61,8 @@ add a `Page`, give it a key in `Page.key`/`fromKey`, and draw it in the `when` i
 `R.drawable.ic_*` (`android.nonTransitiveRClass=false` merges them into the app's `R`). Change them there, not
 here. After cloning run `git submodule update --init`.
 
-Haptics: buttons `tapped { … }`, chips and choices `tapped(Haptic.SELECT)`, sliders buzz SELECT when let go,
-switches `switched { … }`; outcomes `Haptics.play(…)`: CONFIRM for Fire all, Save and Copy, WARNING before Delete,
+Haptics: buttons `tapped { … }`, chips and choices `tapped(Haptic.SELECT)`, sliders `slid(…)` / `slidRange(…)` (a tick per
+notch), dials `rememberNotches(…)`, switches `switched { … }`; outcomes `Haptics.play(…)`: BURST for Fire all, CONFIRM for Save and Copy, WARNING before Delete,
 REJECT for a file that isn't a design.
 
 ## Tests and checks
