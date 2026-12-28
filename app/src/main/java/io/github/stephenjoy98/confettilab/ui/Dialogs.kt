@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -23,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import io.github.stephenjoy98.common.ui.AppTextField
 import io.github.stephenjoy98.common.haptics.Haptic
 import io.github.stephenjoy98.common.haptics.tapped
 import io.github.stephenjoy98.confettilab.data.Confetti
@@ -36,8 +36,8 @@ fun SaveDialog(name: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
         onDismiss = onDismiss,
         title = "Save design",
         text = {
-            OutlinedTextField(
-                value = text, onValueChange = { text = it }, label = { Text("Name") }, singleLine = true,
+            AppTextField(
+                value = text, onValueChange = { text = it }, label = "Name",
                 modifier = Modifier.fillMaxWidth(),
             )
         },
@@ -79,7 +79,7 @@ fun ColorDialog(start: Int, canRemove: Boolean, onDismiss: () -> Unit, onRemove:
                 LabeledSlider("Bright", value, 0f..1f, { "${(it * 100).roundToInt()}%" }, {
                     value = it; syncHex(android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value)))
                 })
-                OutlinedTextField(
+                AppTextField(
                     value = hex,
                     onValueChange = { typed ->
                         hex = typed
@@ -88,7 +88,7 @@ fun ColorDialog(start: Int, canRemove: Boolean, onDismiss: () -> Unit, onRemove:
                             hue = h[0]; sat = h[1]; value = h[2]
                         }
                     },
-                    label = { Text("Hex") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    label = "Hex", modifier = Modifier.fillMaxWidth(),
                 )
             }
         },

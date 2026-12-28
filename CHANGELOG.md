@@ -14,6 +14,12 @@ All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org
 
 - Thin white lines were left in a card's top corners after its snow had slid off.
 
+## [1.4.1] - 2026-12-28
+
+### Changed
+
+- **Text boxes have a background** now, the same in all my apps.
+
 ## [1.4.0] - 2026-12-28
 
 ### Added

@@ -1,5 +1,7 @@
 package io.github.stephenjoy98.confettilab.ui
 
+import io.github.stephenjoy98.common.ui.fieldColor
+import io.github.stephenjoy98.common.ui.AppTextField
 import io.github.stephenjoy98.common.ui.LocalDockInset
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -28,7 +30,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -168,9 +169,9 @@ fun EditorScreen(open: (Page) -> Unit) {
                                 "Start from a preset", Presets.all, null, { "${it.name} · ${it.confettis.size} confetti" + if (it.confettis.size == 1) "" else "s" },
                                 onPick = { selected = 0; update(it); haptic(Haptic.DONE) }, placeholder = "Choose…",
                             )
-                            OutlinedTextField(
+                            AppTextField(
                                 value = design.name, onValueChange = { update(design.copy(name = it)) },
-                                label = { Text("Name") }, singleLine = true, shape = MaterialTheme.shapes.large,
+                                label = "Name", container = fieldColor(onCard = true),
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -229,9 +230,9 @@ fun EditorScreen(open: (Page) -> Unit) {
                         }
                     }
                     tile {
-                        OutlinedTextField(
+                        AppTextField(
                             value = confetti.name, onValueChange = { change(confetti.copy(name = it)) },
-                            label = { Text("This confetti's name") }, singleLine = true, shape = MaterialTheme.shapes.large,
+                            label = "This confetti's name", container = fieldColor(onCard = true),
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
