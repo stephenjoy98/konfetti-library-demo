@@ -311,6 +311,28 @@ shot 94-whats-new-all 3
 tap text "Got it"
 shot 95-after-whats-new 2
 
+# 1.4.0 (2026-12-28): the winter snow, which only moves with Android's animations on. Upright it piles up, at 30 degrees
+# it falls to the left, past 60 it slides off the cards, and upright again it starts over. snow.mp4 shows the tilting.
+hold() { adb emu sensor set acceleration "$1" > /dev/null; }
+adb shell settings put global animator_duration_scale 1
+adb shell settings put system accelerometer_rotation 0
+hold 0:9.8:0
+adb shell am force-stop "$PKG"; sleep 1
+adb shell am start -W -n "$PKG/.ui.MainActivity" --es open settings > /dev/null
+shot 96-snow-little 4
+shot 97-snow-piled-up 60
+adb shell screenrecord --time-limit 25 --bit-rate 6000000 /sdcard/snow.mp4 &
+SNOW=$!
+sleep 2
+hold 4.9:8.49:0
+shot 98-snow-tilted-30 5
+hold 9.2:3.35:0
+shot 99-snow-slid-off 6
+hold 0:9.8:0
+shot 99b-snow-upright-again 6
+wait "$SNOW"
+adb pull /sdcard/snow.mp4 "$OUT/snow.mp4" > /dev/null 2>&1 || note "no snow recording"
+
 kill "$REC" 2> /dev/null
 sleep 3
 adb pull /sdcard/run.mp4 "$OUT/run.mp4" > /dev/null 2>&1 || note "no screen recording"

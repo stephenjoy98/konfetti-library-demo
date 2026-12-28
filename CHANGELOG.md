@@ -2,11 +2,27 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
-## [1.3.2] - 2026-12-28
+## [1.4.1] - 2026-12-28
 
 ### Changed
 
 - **Text boxes have a background** now, the same in all my apps.
+
+## [1.4.0] - 2026-12-28
+
+### Added
+
+- **Winter follows your phone**: tilt it and the snow falls the other way. Tilt it more than 60° to a side and the snow slides
+  off the cards.
+- **Snow piles up slowly** on the cards from the flakes that land there, so every pile is different.
+
+### Changed
+
+- Smaller snowflakes, and lower, smoother piles without jagged edges.
+
+### Fixed
+
+- The snow on the first card in Settings was cut off flat.
 
 ## [1.3.1] - 2026-12-27
 
