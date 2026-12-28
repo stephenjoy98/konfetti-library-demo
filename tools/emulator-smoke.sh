@@ -213,15 +213,17 @@ shot 05-just-this-one 1
 # The controls, top to bottom.
 tap_scrolling text "Where it starts"
 shot 06-where-it-starts 2
-# Drag a slider to its end, slowly: ticks on the way and a knock there.
-read -r sx sy <<< "$(centre_match desc 'Across')"
-if [ -n "${sx:-}" ]; then adb shell input swipe "$sx" "$sy" $((sx + 520)) "$sy" 1500; note "dragged the slider"; else note "MISSING the Across slider"; fi
 tap_scrolling text "Line"
 shot 07-line-origin 2
+# Drag a slider to its end, slowly: ticks on the way and a knock there. (Not one at the bottom of the screen, where a swipe
+# sideways belongs to Android.)
+read -r sx sy <<< "$(centre_match desc 'From, across')"
+if [ -n "${sx:-}" ]; then adb shell input swipe "$sx" "$sy" $((sx + 460)) "$sy" 1500; note "dragged the slider"; else note "MISSING the From, across slider"; fi
+shot 07b-slider-dragged 1
 tap_scrolling text "Direction and speed"
 shot 08-dials 2
-read -r sx sy <<< "$(centre_match desc 'Spread')"
-if [ -n "${sx:-}" ]; then adb shell input swipe $((sx + 120)) "$sy" $((sx - 40)) $((sy + 110)) 1200; note "turned the dial"; else note "MISSING the Spread dial"; fi
+read -r sx sy <<< "$(centre_match desc 'Direction')"
+if [ -n "${sx:-}" ]; then adb shell input swipe $((sx + 120)) "$sy" $((sx - 40)) $((sy + 110)) 1200; note "turned the dial"; else note "MISSING the Direction dial"; fi
 tap_scrolling text "How many and how long"
 tap_scrolling text "Stream"
 shot 09-amount 2
