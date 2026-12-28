@@ -17,7 +17,6 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -41,6 +40,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.stephenjoy98.common.ui.fieldColor
+import io.github.stephenjoy98.common.ui.AppTextField
 import io.github.stephenjoy98.common.haptics.Haptic
 import io.github.stephenjoy98.common.haptics.rememberHaptic
 import io.github.stephenjoy98.common.haptics.switched
@@ -148,14 +149,12 @@ fun <T> Dropdown(label: String, options: List<T>, selected: T?, name: (T) -> Str
     var open by remember { mutableStateOf(false) }
     val haptic = rememberHaptic()
     ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it; if (it) haptic(Haptic.TAP) }, modifier = modifier) {
-        OutlinedTextField(
+        AppTextField(
             value = selected?.let(name) ?: placeholder,
             onValueChange = {},
             readOnly = true,
-            singleLine = true,
-            label = { Text(label) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
-            shape = MaterialTheme.shapes.large,
+            label = label, container = fieldColor(onCard = true),
+            end = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
             modifier = Modifier.fillMaxWidth().menuAnchor(MenuAnchorType.PrimaryNotEditable),
         )
         ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {

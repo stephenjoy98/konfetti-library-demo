@@ -2,6 +2,12 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.3.2] - 2026-12-28
+
+### Changed
+
+- **Text boxes have a background** now, the same in all my apps.
+
 ## [1.3.1] - 2026-12-27
 
 ### Fixed
