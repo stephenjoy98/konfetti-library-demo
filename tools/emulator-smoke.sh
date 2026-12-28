@@ -233,7 +233,16 @@ shot 14-spin 2
 
 # Several confettis together: back to the top of the controls, add one, then fire them all.
 # (x = 20 is the margin beside the cards: a dial or slider under the finger takes the drag, and the page stays put.)
-to_top() { for _ in 1 2 3 4 5 6 7 8; do adb shell input swipe 20 1300 20 2200 200; done; sleep 2; }
+# How far eight swipes go varies, so they're repeated until the first control shows.
+to_top() {
+    local i
+    for i in 1 2 3 4 5; do
+        for _ in 1 2 3 4 5 6 7 8; do adb shell input swipe 20 1300 20 2200 200; done
+        sleep 2
+        [ -n "$(centre_of "Start from a preset")" ] && return
+    done
+    note "MISSING the top of the controls"
+}
 to_top
 shot 14b-back-at-the-top 1
 tap_scrolling text "Add"
