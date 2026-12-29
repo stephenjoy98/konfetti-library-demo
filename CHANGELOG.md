@@ -8,6 +8,10 @@ All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org
 
 - Buttons, pop-ups and page titles come from the code all my apps share. Nothing looks different.
 
+### Fixed
+
+- A tap right after going back no longer presses something on the page you just left.
+
 ## [1.6.0] - 2026-12-28
 
 ### Added
