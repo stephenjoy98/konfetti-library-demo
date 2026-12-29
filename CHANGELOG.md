@@ -2,6 +2,12 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.6.1] - 2026-12-29
+
+### Changed
+
+- Buttons, pop-ups and page titles come from the code all my apps share. Nothing looks different.
+
 ## [1.6.0] - 2026-12-28
 
 ### Added

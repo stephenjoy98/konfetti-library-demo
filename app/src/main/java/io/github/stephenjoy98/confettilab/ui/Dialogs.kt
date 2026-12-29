@@ -27,6 +27,7 @@ import io.github.stephenjoy98.common.haptics.Haptic
 import io.github.stephenjoy98.common.haptics.tapped
 import io.github.stephenjoy98.confettilab.data.Confetti
 import kotlin.math.roundToInt
+import io.github.stephenjoy98.common.ui.WideAlertDialog
 
 /** Asks for a name, then saves the design under it (a saved design with that name is replaced). */
 @Composable

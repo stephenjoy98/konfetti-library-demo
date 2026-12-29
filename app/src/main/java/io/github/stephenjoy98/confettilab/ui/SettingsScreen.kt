@@ -21,6 +21,7 @@ import io.github.stephenjoy98.confettilab.BuildConfig
 import io.github.stephenjoy98.confettilab.data.Prefs
 import io.github.stephenjoy98.confettilab.data.ThemeMode
 import io.github.stephenjoy98.common.settings.*
+import io.github.stephenjoy98.common.ui.PageScaffold
 
 /** Settings: a short list of sections, each with a page of its own. app-common's [SettingsTree] decides their order. */
 @Composable

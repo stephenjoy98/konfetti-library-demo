@@ -36,7 +36,7 @@ page and apps list. Read heat-map's CLAUDE.md for details.
 ## Docs and versions
 
 - README, docs/ARCHITECTURE.md, CONTRIBUTING.md, NOTICE, THIRD_PARTY_NOTICES.md, KDoc; keep them true.
-- Version only in `gradle.properties` → `appVersion` (currently **1.6.0**); versionCode = MAJOR*10000 + MINOR*100 +
+- Version only in `gradle.properties` → `appVersion` (currently **1.6.1**); versionCode = MAJOR*10000 + MINOR*100 +
   PATCH; the build fails without a `## [x.y.z]` CHANGELOG entry. Keep README, THIRD_PARTY_NOTICES and About
   `FEATURES` in sync. Before/after pictures of visible changes in `docs/screenshots/<x.y.z>/`.
 - CI (`.github/workflows/android.yml`): push to `main` → beta `vX.Y.Z-beta.N`; workflow_dispatch with
@@ -51,9 +51,9 @@ install over each other. SHA-1 `1C:94:22:4B:62:39:EC:BF:35:8B:9D:82:2B:C7:3D:9C:
 
 ## Shared code: app-common
 
-`app-common/` submodule (https://github.com/stephenjoy98/app-common), Gradle module `:common`. Change shared things
-there (theme, tiles, About parts, apps list, haptics, icons), push its `main`, then
-`git submodule update --remote app-common` here. Missing icons are made with its `tools/make_icons.py`.
+`app-common/` submodule (https://github.com/stephenjoy98/app-common), Gradle module `:common`. Shared things
+(theme, tiles, About parts, apps list, haptics, icons, basics) are changed there, by the leader chat only (its docs/ROLLOUT.md); then
+the submodule moves here. Missing icons are made with its `tools/make_icons.py`.
 - **1.1.0 (owner, 2026-12-22, mockup approved in Waypoint `docs/design/dock-everywhere-mockup.png`)**: app-common's
   `AppDock` (Editor · Settings; home always left, Settings always right, the rest is this app's), shown on the first page and
   on Settings; the top bar's gear is gone. What's new is app-common's short `WhatsNewSheet` (`changelog/`, this app's
@@ -71,3 +71,4 @@ there (theme, tiles, About parts, apps list, haptics, icons), push its `main`, t
   `tools/fake_releases.py` (debug builds read the system property `debug.confettilab.releases`, `TestReleases.kt`).
 - **1.6.0 (user, 2026-12-28)**: app-common's new haptics (its docs/HAPTICS.md) and its snow that slides, falls and turns with the phone are tried here first. The smoke test drags a slider
   and a dial and lists what was played under "haptics played" in steps.txt (`setprop log.tag.Haptics VERBOSE`).
+- **1.6.1 (2026-12-29)**: `ui/Common.kt` is gone: everything in it is app-common's `ui/Basics.kt` now, tried here first.

@@ -28,6 +28,8 @@ import io.github.stephenjoy98.common.haptics.rememberHaptic
 import io.github.stephenjoy98.common.haptics.tapped
 import io.github.stephenjoy98.confettilab.R
 import io.github.stephenjoy98.confettilab.data.Designs
+import io.github.stephenjoy98.common.ui.MaterialIcon
+import io.github.stephenjoy98.common.ui.TipIconButton
 
 /**
  * The design full screen, like confettijs.org: tap anywhere and the confetti bursts from there, on top of whatever

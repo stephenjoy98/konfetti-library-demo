@@ -66,6 +66,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import io.github.stephenjoy98.common.apps.*
 import io.github.stephenjoy98.common.about.*
+import io.github.stephenjoy98.common.ui.PageScaffold
 
 /**
  * Everything Confetti Lab currently does, most important first (About shows the first three, the rest are on the
