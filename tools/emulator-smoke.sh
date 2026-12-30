@@ -439,8 +439,7 @@ adb pull /sdcard/run.mp4 "$OUT/run.mp4" > /dev/null 2>&1 || note "no screen reco
 
 adb logcat -d > "$OUT/logcat.txt"
 note "haptics played: $(grep -o 'Haptics *: .*' "$OUT/logcat.txt" | sed 's/.*: //' | tr -d '\r' | sort | uniq -c | awk '{printf "%s x%s, ", $2, $1}')"
-for kind in BURST STEP EDGE DROP SELECT TAP SHEET progress; do grep -q "Haptics *: $kind" "$OUT/logcat.txt" || note "MISSING haptic $kind"; done
-grep -qE "Haptics *: (READY|REJECT)" "$OUT/logcat.txt" || note "MISSING the end of the download"
+for kind in BURST STEP EDGE DROP SELECT TAP SHEET progress READY REJECT; do grep -q "Haptics *: $kind" "$OUT/logcat.txt" || note "MISSING haptic $kind"; done
 adb logcat -d -b crash > "$OUT/crash.txt"
 rm -f "$OUT/.ui.xml"
 
