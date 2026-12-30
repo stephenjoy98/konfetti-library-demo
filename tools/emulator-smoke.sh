@@ -110,7 +110,7 @@ for node in root.iter("node"):
 PY
 }
 
-# Centre of the first element whose text starts with $1 (mode "prefix") or whose content-desc is $1 (mode "desc").
+# Centre of the first element whose text starts with $1 (mode "prefix"), or whose content-desc is it (mode "desc") or starts with it (mode "descprefix").
 centre_match() {
     adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
     adb pull /sdcard/ui.xml "$OUT/.ui.xml" > /dev/null 2>&1
@@ -122,7 +122,9 @@ except Exception:
     sys.exit(0)
 mode, want = sys.argv[2], sys.argv[3]
 for node in root.iter("node"):
-    ok = (node.get("text") or "").startswith(want) if mode == "prefix" else node.get("content-desc") == want
+    if mode == "prefix": ok = (node.get("text") or "").startswith(want)
+    elif mode == "descprefix": ok = (node.get("content-desc") or "").startswith(want)
+    else: ok = node.get("content-desc") == want
     if ok:
         x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds", "")))
         print((x1 + x2) // 2, (y1 + y2) // 2)
@@ -319,6 +321,47 @@ tap text "All the notes"
 shot 94-whats-new-all 3
 tap text "Got it"
 shot 95-after-whats-new 2
+
+# 1.7.0 (2026-12-29): Picture frames, app-common's picture picker in its three shapes. Each frame is dragged off centre sideways first.
+# What came out is said under it, with its size. Then a photo that is stored lying down: it has to stand up, the arrow pointing up.
+result() {
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+    note "came out: $(adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]* pixels"' || echo "MISSING")"
+}
+# try_frame <label> <expected size> <name>
+try_frame() {
+    local x y
+    tap text "$1"
+    sleep 2
+    read -r x y <<< "$(centre_of "Cancel")"
+    [ -n "${y:-}" ] || { note "MISSING the frame sheet ($1)"; return; }
+    shot "$3-centred" 1
+    adb shell input swipe 540 $((y - 480)) 680 $((y - 400)) 1200
+    shot "$3-dragged" 1
+    tap text "Use it"
+    sleep 2
+    result
+    adb shell cat /sdcard/ui.xml | grep -q "text=\"$1 · $2 pixels\"" || note "MISSING the result \"$1 · $2 pixels\""
+    shot "$3-result" 1
+}
+adb push tools/smoke-photo.jpg /sdcard/Pictures/smoke-photo.jpg > /dev/null
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/smoke-photo.jpg > /dev/null
+tap desc "Settings"
+shot 80-settings-frames-new 2
+tap text "Picture frames"
+shot 81-frames 2
+try_frame Square "1080 x 1080" 82-square
+try_frame Circle "1080 x 1080" 83-circle
+try_frame Rectangle "1080 x 810" 84-rectangle
+tap text "Picture"
+shot 85-photo-picker 5
+read -r ph pv <<< "$(centre_match descprefix 'Photo taken')"
+if [ -n "${ph:-}" ]; then adb shell input tap "$ph" "$pv"; note "picked the photo"; else cp "$OUT/.ui.xml" "$OUT/missing-photo.xml"; note "MISSING the photo in the picker"; fi
+sleep 3
+# 600 x 800, smaller than the frame's result may be: it isn't enlarged.
+try_frame Square "600 x 600" 86-own
+back
+shot 87-settings-frames-tried 2
 
 # 1.5.0 (2026-12-28): an update's notes in a box that scrolls. A made-up GitHub offers a newer version; dragging the notes
 # has to move only them: the sheet stays, and so does the page's large title.

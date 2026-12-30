@@ -28,6 +28,10 @@ object Prefs {
     private val _expressive = MutableStateFlow(true)
     val expressive: StateFlow<Boolean> = _expressive
 
+    /** Whether a picture was fitted in a frame once: until then Picture frames is marked NEW in Settings. */
+    private val _framesTried = MutableStateFlow(false)
+    val framesTried: StateFlow<Boolean> = _framesTried
+
 
     // Updates (see update/Updater): off by default, as in heat-map; the sheet offers each new version instead.
     private val _autoUpdate = MutableStateFlow(false)
@@ -42,6 +46,7 @@ object Prefs {
         _theme.value = enumOr(prefs.getString("theme", null), ThemeMode.SYSTEM)
         _dynamicColor.value = prefs.getBoolean("dynamic_color", true)
         _expressive.value = prefs.getBoolean("expressive", true)
+        _framesTried.value = prefs.getBoolean("frames_tried", false)
         _autoUpdate.value = prefs.getBoolean("auto_update", false)
         _updateWifiOnly.value = prefs.getBoolean("update_wifi_only", true)
         // Before 1.0.0 every build is a beta, so offer betas until there is a stable release.
@@ -54,6 +59,7 @@ object Prefs {
     fun setTheme(v: ThemeMode) { _theme.value = v; prefs.edit().putString("theme", v.name).apply() }
     fun setDynamicColor(v: Boolean) { _dynamicColor.value = v; prefs.edit().putBoolean("dynamic_color", v).apply() }
     fun setExpressive(v: Boolean) { _expressive.value = v; prefs.edit().putBoolean("expressive", v).apply() }
+    fun setFramesTried() { _framesTried.value = true; prefs.edit().putBoolean("frames_tried", true).apply() }
     fun setAutoUpdate(v: Boolean) { _autoUpdate.value = v; prefs.edit().putBoolean("auto_update", v).apply() }
     fun setUpdateWifiOnly(v: Boolean) { _updateWifiOnly.value = v; prefs.edit().putBoolean("update_wifi_only", v).apply() }
     fun setUpdateFrequency(v: UpdateFrequency) { _updateFrequency.value = v; prefs.edit().putString("update_frequency", v.name).apply() }

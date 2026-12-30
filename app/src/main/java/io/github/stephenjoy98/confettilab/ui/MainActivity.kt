@@ -75,6 +75,9 @@ sealed interface Page {
     data object Features : Page
     data object Updates : Page
 
+    /** Tries app-common's picture picker in its three shapes. */
+    data object Frames : Page
+
     /** Saved designs, with import. */
     data object Saved : Page
 
@@ -88,13 +91,14 @@ sealed interface Page {
         Changelog -> "changelog"
         Features -> "features"
         Updates -> "updates"
+        Frames -> "frames"
         Saved -> "saved"
         Stage -> "stage"
     }
 
     companion object {
         fun fromKey(key: String): Page? =
-            listOf(Settings, Look, About, Changelog, Features, Updates, Saved, Stage).firstOrNull { it.key() == key }
+            listOf(Settings, Look, About, Changelog, Features, Updates, Frames, Saved, Stage).firstOrNull { it.key() == key }
     }
 }
 
@@ -237,6 +241,7 @@ private fun App(requested: String?, onHandled: () -> Unit) {
                             Page.Changelog -> ChangelogScreen(::pop)
                             Page.Features -> FeaturesScreen(::pop)
                             Page.Updates -> UpdatesScreen(::pop)
+                            Page.Frames -> FramesScreen(::pop)
                             Page.Saved -> SavedScreen(::pop)
                             Page.Stage -> StageScreen(::pop)
                         }
