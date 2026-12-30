@@ -302,6 +302,46 @@ shot 24-about-bottom 3
 back
 back
 
+# 1.8.0 (2026-12-29): Localization, and the same date format in a real second app: MedicRx's newest beta. What each app offers the
+# others is read from its provider. The first dates seen are in What's new, further down.
+MEDICRX=io.github.stephenjoy98.medicrx
+# offers <package>: the date format that app has, as the other apps read it.
+offers() { adb shell content query --uri "content://$1.shared" 2>&1 | tr -d '\r' | sed -n 's/.*key=date_format, value=\(.*\), at=.*/\1/p'; }
+same() { local got; got=$(offers "$1"); [ "$got" = "$2" ] && note "ok: $3 has \"$got\"" || note "MISSING \"$2\" in $3, which has \"$got\""; }
+SECOND=$(curl -sf --retry 2 -m 20 "https://api.github.com/repos/stephenjoy98/medic-rx/releases?per_page=1" | python3 -I -c "
+import json, sys
+print(next((a['browser_download_url'] for r in json.load(sys.stdin) for a in r['assets'] if a['name'].endswith('-debug.apk')), ''))" 2> /dev/null)
+if [ -n "$SECOND" ] && curl -sfL --retry 2 -m 90 -o /tmp/second.apk "$SECOND" && adb install -r -g /tmp/second.apk > /dev/null 2>&1; then note "second app: ${SECOND##*/}"
+else SECOND=""; note "MISSING the second app, so sharing wasn't tested"; fi
+adb shell am force-stop "$PKG"; sleep 1
+adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
+sleep 3
+tap desc "Settings"
+shot 25-settings-localization 2
+tap text "Localization"
+shot 26-localization 2
+tap text "Date format"
+shot 27-date-formats 2
+tap text "31 Jan, 2028"
+shot 28-date-chosen 2
+same "$PKG" "dd MMM, yyyy" "Confetti Lab"
+if [ -n "$SECOND" ]; then
+    adb shell monkey -p "$MEDICRX" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+    sleep 8
+    same "$MEDICRX" "dd MMM, yyyy" "MedicRx, after choosing in Confetti Lab"
+    # Confetti Lab first: with MedicRx gone it would come to the front, ask MedicRx, and so start it before its file has changed.
+    adb shell am force-stop "$PKG"; adb shell am force-stop "$MEDICRX"; sleep 1
+    # Chosen in MedicRx a minute from now, so it's newer.
+    adb shell "run-as $MEDICRX sed -i -e 's|name=\"date_format\">[^<]*<|name=\"date_format\">MMM dd, yyyy<|' -e 's|name=\"date_format_at\" value=\"[0-9]*\"|name=\"date_format_at\" value=\"$(($(date +%s) + 60))000\"|' shared_prefs/medicrx.xml"
+    adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
+    sleep 5
+    same "$PKG" "MMM dd, yyyy" "Confetti Lab, after choosing in MedicRx"
+    tap desc "Settings"
+    tap text "Localization"
+    shot 29-date-from-medicrx 2
+    adb uninstall "$MEDICRX" > /dev/null
+fi
+
 # 1.x (2026-12-22): the winter switch, then What's new after an update (short, then all the notes). Pretends the
 # last version seen was 1.0.0 and opens the app again.
 adb shell am force-stop "$PKG"; sleep 1
@@ -318,6 +358,8 @@ adb shell am force-stop "$PKG"; sleep 1
 adb shell "run-as $PKG sed -i 's|name=\"last_seen_version\">[^<]*<|name=\"last_seen_version\">1.0.0<|' shared_prefs/confettilab.xml"
 adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
 shot 93-whats-new-short 6
+adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+note "dates in What's new: $(adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*20[0-9][0-9][^"]*"' | head -3 | tr '\n' ' ')"
 tap text "All the notes"
 shot 94-whats-new-all 3
 tap text "Got it"

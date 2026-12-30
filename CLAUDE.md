@@ -36,7 +36,7 @@ page and apps list. Read heat-map's CLAUDE.md for details.
 ## Docs and versions
 
 - README, docs/ARCHITECTURE.md, CONTRIBUTING.md, NOTICE, THIRD_PARTY_NOTICES.md, KDoc; keep them true.
-- Version only in `gradle.properties` → `appVersion` (currently **1.7.1**); versionCode = MAJOR*10000 + MINOR*100 +
+- Version only in `gradle.properties` → `appVersion` (currently **1.8.0**); versionCode = MAJOR*10000 + MINOR*100 +
   PATCH; the build fails without a `## [x.y.z]` CHANGELOG entry. Keep README, THIRD_PARTY_NOTICES and About
   `FEATURES` in sync. Before/after pictures of visible changes in `docs/screenshots/<x.y.z>/`.
 - CI (`.github/workflows/android.yml`): push to `main` → beta `vX.Y.Z-beta.N`; workflow_dispatch with
@@ -76,3 +76,5 @@ the submodule moves here. Missing icons are made with its `tools/make_icons.py`.
   (from MedicRx) in its three shapes; mockup `docs/design/picture-frames-mockup.png`. It's here to test app-common before the other apps get it.
 - **1.7.1 (user, 2026-12-29)**: app-common's stronger haptics, `AppSheet` and `DownloadHaptics` are tried here first. The smoke test
   downloads the made-up update slowly (`tools/fake_releases.py`) and checks that SHEET, progress and the end are played.
+- **1.8.0 (user, 2026-12-29)**: app-common's Localization (from MedicRx) and its fix for taps on the page a swipe back is leaving. The smoke
+  test installs MedicRx's newest beta next to it and checks that the date format goes over, both ways.

@@ -2,6 +2,21 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.8.0] - 2026-12-29
+
+### Added
+
+- **Localization** (Settings, just above Updates): choose how dates are written. **Same in all my apps** gives my other apps on
+  this phone the same choice, as they get this page too.
+
+### Changed
+
+- Dates are written like 2026-12-29 until you choose another way.
+
+### Fixed
+
+- A tap right after swiping back could still press something on the page you were leaving.
+
 ## [1.7.1] - 2026-12-29
 
 ### Changed

@@ -2,6 +2,7 @@ package io.github.stephenjoy98.confettilab.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import io.github.stephenjoy98.common.localization.Localization
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -47,6 +48,7 @@ object Prefs {
         _dynamicColor.value = prefs.getBoolean("dynamic_color", true)
         _expressive.value = prefs.getBoolean("expressive", true)
         _framesTried.value = prefs.getBoolean("frames_tried", false)
+        Localization.init(prefs)
         _autoUpdate.value = prefs.getBoolean("auto_update", false)
         _updateWifiOnly.value = prefs.getBoolean("update_wifi_only", true)
         // Before 1.0.0 every build is a beta, so offer betas until there is a stable release.

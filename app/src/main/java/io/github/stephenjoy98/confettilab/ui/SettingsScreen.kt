@@ -21,6 +21,7 @@ import io.github.stephenjoy98.confettilab.BuildConfig
 import io.github.stephenjoy98.confettilab.R
 import io.github.stephenjoy98.confettilab.data.Prefs
 import io.github.stephenjoy98.confettilab.data.ThemeMode
+import io.github.stephenjoy98.common.localization.LocalizationTiles
 import io.github.stephenjoy98.common.settings.*
 import io.github.stephenjoy98.common.ui.PageScaffold
 
@@ -33,6 +34,7 @@ fun SettingsScreen(onBack: () -> Unit, open: (Page) -> Unit) {
             SettingsTree(
                 "Confetti Lab", BuildConfig.VERSION_NAME, updateStatus(), updateWaiting(),
                 onLook = { open(Page.Look) }, onUpdates = { open(Page.Updates) }, onAbout = { open(Page.About) },
+                onLocalization = { open(Page.Localization) },
             ) {
                 group { section(R.drawable.ic_image, "Picture frames", "Try the picture picker", new = !framesTried) { open(Page.Frames) } }
             }
@@ -47,6 +49,10 @@ fun SettingsPage(title: String, onBack: () -> Unit, snackbar: SnackbarHostState?
     PageScaffold(title, onBack, snackbar) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp), content = content)
     }
+
+/** Localization: app-common's tiles. The choices can be the same in all my apps on the phone. */
+@Composable
+fun LocalizationScreen(onBack: () -> Unit) = SettingsPage("Localization", onBack) { LocalizationTiles("Confetti Lab") }
 
 /** Look and feel: app-common's tiles, the same in every app. */
 @Composable
