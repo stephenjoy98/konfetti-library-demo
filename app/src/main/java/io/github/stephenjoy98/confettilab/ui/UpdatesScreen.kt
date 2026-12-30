@@ -25,7 +25,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -60,6 +59,7 @@ import io.github.stephenjoy98.confettilab.update.Updater
 import kotlinx.coroutines.launch
 import io.github.stephenjoy98.common.changelog.UpdateNotes
 import io.github.stephenjoy98.common.settings.*
+import io.github.stephenjoy98.common.ui.AppSheet
 import io.github.stephenjoy98.common.ui.MaterialIcon
 import io.github.stephenjoy98.common.ui.PageScaffold
 
@@ -125,6 +125,10 @@ fun UpdatesScreen(onBack: () -> Unit) {
     val canInstall = remember(resumes) { context.packageManager.canRequestPackageInstalls() }
     LaunchedEffect(Unit) { if (Updater.state.value == Updater.State.Idle) Updater.check(context) }
     val release = state.release
+    DownloadHaptics(
+        (state as? Updater.State.Downloading)?.fraction,
+        done = state is Updater.State.Ready || state is Updater.State.Installing, failed = state is Updater.State.Failed,
+    )
 
     PageScaffold("Updates", onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).navigationBarsPadding()) {
@@ -273,9 +277,13 @@ fun UpdateSheet(onHome: Boolean) {
         SideEffect { open = false }
         return
     }
+    DownloadHaptics(
+        (state as? Updater.State.Downloading)?.fraction,
+        done = state is Updater.State.Ready || state is Updater.State.Installing, failed = state is Updater.State.Failed,
+    )
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val close: () -> Unit = { scope.launch { sheet.hide() }.invokeOnCompletion { open = false; updating = false } }
-    ModalBottomSheet(
+    AppSheet(
         onDismissRequest = { open = false; updating = false },
         sheetState = sheet,
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,

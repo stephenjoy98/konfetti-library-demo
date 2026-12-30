@@ -161,6 +161,7 @@ adb install -r -g "$APK" | tee -a "$NOTES"
 
 # The haptics engine says what it plays, as an emulator can't be felt.
 adb shell setprop log.tag.Haptics VERBOSE
+adb logcat -G 16M
 adb logcat -c
 adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/run.mp4 &
 REC=$!
@@ -386,6 +387,14 @@ if m: print((int(m[1]) + int(m[3])) // 2, int(m[4]))
 }
 drag_notes sheet
 shot 95b-update-sheet-scrolled 2
+# 1.7.1 (2026-12-29): the download is felt at every step, and its end too.
+adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow
+tap text "Update now"
+shot 95b2-update-downloading 1
+shot 95b3-update-refused 9
+adb shell am force-stop "$PKG"; sleep 1
+adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
+sleep 6
 tap text "Later"
 sleep 1
 tap desc "Settings"
@@ -430,7 +439,8 @@ adb pull /sdcard/run.mp4 "$OUT/run.mp4" > /dev/null 2>&1 || note "no screen reco
 
 adb logcat -d > "$OUT/logcat.txt"
 note "haptics played: $(grep -o 'Haptics *: .*' "$OUT/logcat.txt" | sed 's/.*: //' | tr -d '\r' | sort | uniq -c | awk '{printf "%s x%s, ", $2, $1}')"
-for kind in BURST STEP EDGE DROP SELECT TAP; do grep -q "Haptics *: $kind" "$OUT/logcat.txt" || note "MISSING haptic $kind"; done
+for kind in BURST STEP EDGE DROP SELECT TAP SHEET progress; do grep -q "Haptics *: $kind" "$OUT/logcat.txt" || note "MISSING haptic $kind"; done
+grep -qE "Haptics *: (READY|REJECT)" "$OUT/logcat.txt" || note "MISSING the end of the download"
 adb logcat -d -b crash > "$OUT/crash.txt"
 rm -f "$OUT/.ui.xml"
 

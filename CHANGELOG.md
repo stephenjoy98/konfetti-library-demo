@@ -2,6 +2,17 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.7.1] - 2026-12-29
+
+### Changed
+
+- **Stronger vibrations**: taps, choices, switches, sliders and progress are all firmer.
+
+### Fixed
+
+- Sheets are felt when they slide up.
+- An update's download is felt all the way: while it connects, at every step, and when it's done or has failed.
+
 ## [1.7.0] - 2026-12-29
 
 ### Added
