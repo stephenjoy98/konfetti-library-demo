@@ -60,6 +60,8 @@ import io.github.stephenjoy98.confettilab.update.Updater
 import kotlinx.coroutines.launch
 import io.github.stephenjoy98.common.changelog.UpdateNotes
 import io.github.stephenjoy98.common.settings.*
+import io.github.stephenjoy98.common.ui.MaterialIcon
+import io.github.stephenjoy98.common.ui.PageScaffold
 
 /** The update sheet is offered once per app session (MainActivity resets this after a while away). */
 internal object UpdatePrompt {

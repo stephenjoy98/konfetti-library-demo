@@ -43,6 +43,7 @@ import io.github.stephenjoy98.confettilab.R
 import io.github.stephenjoy98.confettilab.data.Design
 import io.github.stephenjoy98.confettilab.data.Export
 import java.io.File
+import io.github.stephenjoy98.common.ui.MaterialIcon
 
 /**
  * Export: the design as Kotlin (paste into an app that uses Konfetti) or JSON (import it again here, or keep it),

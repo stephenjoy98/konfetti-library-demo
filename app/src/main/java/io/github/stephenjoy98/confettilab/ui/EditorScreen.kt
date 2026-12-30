@@ -65,6 +65,8 @@ import io.github.stephenjoy98.confettilab.data.PieceShape
 import io.github.stephenjoy98.confettilab.data.Presets
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
+import io.github.stephenjoy98.common.ui.MaterialIcon
+import io.github.stephenjoy98.common.ui.TipIconButton
 
 /** Where a confetti starts, for the Start dropdown (Custom keeps whatever the sliders say). */
 private enum class StartSpot(val label: String, val apply: (Confetti) -> Confetti) {
