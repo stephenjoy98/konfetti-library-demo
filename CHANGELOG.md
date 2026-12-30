@@ -2,6 +2,13 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.7.0] - 2026-12-29
+
+### Added
+
+- **Picture frames** (Settings): try the picture picker my other apps use. Fit a drawing or a picture of your own in a square, a
+  circle or a rectangle by pinching and dragging, with lines that turn green when it's centred, and see what comes out.
+
 ## [1.6.1] - 2026-12-29
 
 ### Changed

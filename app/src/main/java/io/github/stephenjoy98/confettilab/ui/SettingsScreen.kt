@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.stephenjoy98.confettilab.BuildConfig
+import io.github.stephenjoy98.confettilab.R
 import io.github.stephenjoy98.confettilab.data.Prefs
 import io.github.stephenjoy98.confettilab.data.ThemeMode
 import io.github.stephenjoy98.common.settings.*
@@ -26,12 +27,15 @@ import io.github.stephenjoy98.common.ui.PageScaffold
 /** Settings: a short list of sections, each with a page of its own. app-common's [SettingsTree] decides their order. */
 @Composable
 fun SettingsScreen(onBack: () -> Unit, open: (Page) -> Unit) {
+    val framesTried by Prefs.framesTried.collectAsStateWithLifecycle()
     PageScaffold("Settings", onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             SettingsTree(
                 "Confetti Lab", BuildConfig.VERSION_NAME, updateStatus(), updateWaiting(),
                 onLook = { open(Page.Look) }, onUpdates = { open(Page.Updates) }, onAbout = { open(Page.About) },
-            )
+            ) {
+                group { section(R.drawable.ic_image, "Picture frames", "Try the picture picker", new = !framesTried) { open(Page.Frames) } }
+            }
             Spacer(Modifier.height(24.dp + LocalDockInset.current))
         }
     }
