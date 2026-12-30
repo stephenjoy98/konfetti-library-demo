@@ -52,7 +52,7 @@ and `AmountDial` (a value on a clockwise arc). With Live on, the preview fires 4
 ## Pages
 
 `ui/MainActivity.kt` keeps a stack of `Page` keys in `rememberSaveable` inside app-common's `PredictiveBackPages`.
-Home is the editor; Stage (full screen), Saved designs, Settings, Picture frames, About, Changelog, Features and Updates are pages. To add a screen:
+Home is the editor; Stage (full screen), Saved designs, Settings, Localization, Picture frames, About, Changelog, Features and Updates are pages. To add a screen:
 add a `Page`, give it a key in `Page.key`/`fromKey`, and draw it in the `when` in `MainActivity`.
 
 ## Shared code (app-common)
@@ -84,4 +84,4 @@ The winter theme is app-common's `winter` package: `ProvideSnow` in the theme, `
 ## Settings as a tree
 
 The first page is app-common's `SettingsTree`, which decides the order in every app. All of it is in `ui/SettingsScreen.kt`:
-`SettingsScreen`: Look and feel (`LookScreen`), Picture frames (`FramesScreen`: app-common's `PictureCropSheet`; `data/Pictures` draws or reads the picture), Updates, About. A new setting goes on the page it belongs to, or a new `section(…)` with its own `Page` in `MainActivity`; never as a tile on the first page.
+`SettingsScreen`: Look and feel (`LookScreen`), Picture frames (`FramesScreen`: app-common's `PictureCropSheet`; `data/Pictures` draws or reads the picture), Localization (`LocalizationScreen`: app-common's `LocalizationTiles`; show every full date with its `Dates`), Updates, About. A new setting goes on the page it belongs to, or a new `section(…)` with its own `Page` in `MainActivity`; never as a tile on the first page.

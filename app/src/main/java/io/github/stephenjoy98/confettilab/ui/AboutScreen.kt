@@ -80,6 +80,7 @@ private val FEATURES = listOf(
     R.drawable.ic_ios_share to "Export a design as Kotlin code to paste into an app, or as a JSON file to import again",
     R.drawable.ic_inventory_2 to "Save your designs on the phone and open them again",
     R.drawable.ic_image to "Fit a picture in a square, a circle or a rectangle, to try the picture picker my other apps use",
+    R.drawable.ic_language to "Dates written the way you like, the same in all my apps on this phone if you want",
     R.drawable.ic_touch_app to "A different vibration for each kind of action: tap, choose, switch, done, warning, failed, a slider's notches, confetti bursting",
     R.drawable.ic_palette to "Light and dark themes, colours from your wallpaper, and Material expressive",
     R.drawable.ic_open_in_new to "Lists my other apps: open the ones you have, read about and install the others",

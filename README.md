@@ -21,7 +21,8 @@ tune it exactly the way you want with dials, sliders and dropdowns, and export i
 - Light, Dark or System theme, colours from your wallpaper, Material 3 Expressive, a different vibration for each kind of action.
 - **Dock**: a floating dock at the bottom, the same in all my apps: Editor · Settings.
 - **Settings**: one short page of sections, each with a page of its own, in the same order in all my apps: Look and feel,
-  Picture frames, Updates, About.
+  Picture frames, Localization, Updates, About.
+- **Localization**: six ways to write dates, and one switch to have the same in all my apps on the phone.
 - **Picture frames**: tries the picture picker my other apps use. Pinch and drag a drawing or a picture of your own in a
   square, a circle or a rectangle, with lines to centre it, and see what comes out.
 - **Winter**: from December to February snow falls over the pages and piles up slowly on the cards. It follows the
@@ -31,6 +32,7 @@ tune it exactly the way you want with dials, sliders and dropdowns, and export i
 
 Confetti Lab has no account and no analytics. Your designs stay on your phone unless you export or share them.
 A picture you pick for Picture frames is only shown: it isn't saved or sent anywhere.
+Your choices under Localization can be read by other apps on the phone, so that mine can have the same. They hold nothing else.
 It only goes online to check GitHub for app updates and to load the list of the owner's other apps.
 
 ## Install

@@ -57,6 +57,8 @@ import io.github.stephenjoy98.confettilab.data.Prefs
 import io.github.stephenjoy98.common.changelog.Release
 import io.github.stephenjoy98.confettilab.update.UpdateWorker
 import io.github.stephenjoy98.confettilab.update.Updater
+import androidx.lifecycle.lifecycleScope
+import io.github.stephenjoy98.common.sharing.SharedSettings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -75,6 +77,9 @@ sealed interface Page {
     data object Features : Page
     data object Updates : Page
 
+    /** How dates are written, the same in all my apps. */
+    data object Localization : Page
+
     /** Tries app-common's picture picker in its three shapes. */
     data object Frames : Page
 
@@ -91,6 +96,7 @@ sealed interface Page {
         Changelog -> "changelog"
         Features -> "features"
         Updates -> "updates"
+        Localization -> "localization"
         Frames -> "frames"
         Saved -> "saved"
         Stage -> "stage"
@@ -98,7 +104,7 @@ sealed interface Page {
 
     companion object {
         fun fromKey(key: String): Page? =
-            listOf(Settings, Look, About, Changelog, Features, Updates, Frames, Saved, Stage).firstOrNull { it.key() == key }
+            listOf(Settings, Look, About, Changelog, Features, Updates, Localization, Frames, Saved, Stage).firstOrNull { it.key() == key }
     }
 }
 
@@ -143,6 +149,8 @@ class MainActivity : ComponentActivity() {
         // Back after a while away counts as opening the app again: a new version may be offered once more.
         if (stoppedAt > 0 && System.currentTimeMillis() - stoppedAt > NEW_SESSION_AFTER_MS) UpdatePrompt.offeredThisSession = false
         UpdateWorker.runNow(this)
+        // A date format chosen in another of my apps since then.
+        lifecycleScope.launch { SharedSettings.pull(this@MainActivity) }
     }
 
     override fun onStop() {
@@ -241,6 +249,7 @@ private fun App(requested: String?, onHandled: () -> Unit) {
                             Page.Changelog -> ChangelogScreen(::pop)
                             Page.Features -> FeaturesScreen(::pop)
                             Page.Updates -> UpdatesScreen(::pop)
+                            Page.Localization -> LocalizationScreen(::pop)
                             Page.Frames -> FramesScreen(::pop)
                             Page.Saved -> SavedScreen(::pop)
                             Page.Stage -> StageScreen(::pop)
