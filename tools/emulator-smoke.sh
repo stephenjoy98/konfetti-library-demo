@@ -329,10 +329,10 @@ if [ -n "$SECOND" ]; then
     adb shell monkey -p "$MEDICRX" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
     sleep 8
     same "$MEDICRX" "dd MMM, yyyy" "MedicRx, after choosing in Confetti Lab"
-    adb shell am force-stop "$MEDICRX"; sleep 1
+    # Confetti Lab first: with MedicRx gone it would come to the front, ask MedicRx, and so start it before its file has changed.
+    adb shell am force-stop "$PKG"; adb shell am force-stop "$MEDICRX"; sleep 1
     # Chosen in MedicRx a minute from now, so it's newer.
     adb shell "run-as $MEDICRX sed -i -e 's|name=\"date_format\">[^<]*<|name=\"date_format\">MMM dd, yyyy<|' -e 's|name=\"date_format_at\" value=\"[0-9]*\"|name=\"date_format_at\" value=\"$(($(date +%s) + 60))000\"|' shared_prefs/medicrx.xml"
-    adb shell am force-stop "$PKG"; sleep 1
     adb shell am start -W -n "$PKG/.ui.MainActivity" > /dev/null
     sleep 5
     same "$PKG" "MMM dd, yyyy" "Confetti Lab, after choosing in MedicRx"
