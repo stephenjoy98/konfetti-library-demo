@@ -2,6 +2,12 @@
 
 All notable changes to Confetti Lab. Versions follow [SemVer](https://semver.org).
 
+## [1.7.1] - 2026-12-29
+
+### Fixed
+
+- Picture frames: a picture fitted in the circle is shown as a circle, not as a square.
+
 ## [1.7.0] - 2026-12-29
 
 ### Added

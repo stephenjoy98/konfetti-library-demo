@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -30,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.stephenjoy98.common.crop.CropShape
 import io.github.stephenjoy98.common.crop.CropWords
@@ -93,11 +95,16 @@ fun FramesScreen(onBack: () -> Unit) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Image(
                             out.asImageBitmap(), "The picture that came out",
-                            Modifier.widthIn(max = 300.dp).fillMaxWidth().aspectRatio(out.width / out.height.toFloat()).clip(RoundedCornerShape(24.dp)),
+                            Modifier.widthIn(max = 300.dp).fillMaxWidth().aspectRatio(out.width / out.height.toFloat()).clip(if (f == Frame.CIRCLE) CircleShape else RoundedCornerShape(24.dp)),
                         )
                         Text(
                             "${f.label} · ${out.width} x ${out.height} pixels", Modifier.padding(top = 10.dp),
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        // Contacts and the like round a picture themselves and want the corners too, so CropShape.Circle keeps them.
+                        if (f == Frame.CIRCLE) Text(
+                            "The file keeps its corners: the app that shows it makes it round", Modifier.padding(top = 2.dp), textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }

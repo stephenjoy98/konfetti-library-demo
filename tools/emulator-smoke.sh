@@ -161,6 +161,7 @@ adb install -r -g "$APK" | tee -a "$NOTES"
 
 # The haptics engine says what it plays, as an emulator can't be felt.
 adb shell setprop log.tag.Haptics VERBOSE
+adb logcat -G 16M
 adb logcat -c
 adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/run.mp4 &
 REC=$!

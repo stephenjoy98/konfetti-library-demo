@@ -36,7 +36,7 @@ page and apps list. Read heat-map's CLAUDE.md for details.
 ## Docs and versions
 
 - README, docs/ARCHITECTURE.md, CONTRIBUTING.md, NOTICE, THIRD_PARTY_NOTICES.md, KDoc; keep them true.
-- Version only in `gradle.properties` → `appVersion` (currently **1.7.0**); versionCode = MAJOR*10000 + MINOR*100 +
+- Version only in `gradle.properties` → `appVersion` (currently **1.7.1**); versionCode = MAJOR*10000 + MINOR*100 +
   PATCH; the build fails without a `## [x.y.z]` CHANGELOG entry. Keep README, THIRD_PARTY_NOTICES and About
   `FEATURES` in sync. Before/after pictures of visible changes in `docs/screenshots/<x.y.z>/`.
 - CI (`.github/workflows/android.yml`): push to `main` → beta `vX.Y.Z-beta.N`; workflow_dispatch with
@@ -74,3 +74,4 @@ the submodule moves here. Missing icons are made with its `tools/make_icons.py`.
 - **1.6.1 (2026-12-29)**: `ui/Common.kt` is gone: everything in it is app-common's `ui/Basics.kt` now, tried here first.
 - **1.7.0 (user, 2026-12-29: "Yes, build the page and release it as beta")**: Settings › Picture frames tries app-common's `crop/`
   (from MedicRx) in its three shapes; mockup `docs/design/picture-frames-mockup.png`. It's here to test app-common before the other apps get it.
+- **1.7.1 (user, 2026-12-29: "For the circle, it still displayed a square")**: the result is shown round. The bitmap stays the full square.
