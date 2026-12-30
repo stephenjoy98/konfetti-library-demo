@@ -11,11 +11,14 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +75,11 @@ fun FramesScreen(onBack: () -> Unit) {
         }
     }
 
+    // What came out is below the frames, off a small screen: a new result is scrolled into view.
+    val intoView = remember { BringIntoViewRequester() }
+    var fresh by remember { mutableStateOf(false) }
+    LaunchedEffect(Tried.result) { if (fresh) { fresh = false; intoView.bringIntoView() } }
+
     SettingsPage("Picture frames", onBack, snackbar) {
         SettingsGroup(null) {
             section(R.drawable.ic_image, "Picture", if (Tried.own == null) "A drawing · tap to pick your own" else "Your own · tap to pick another") {
@@ -80,7 +88,7 @@ fun FramesScreen(onBack: () -> Unit) {
         }
         SettingsGroup("Fit it in") { for (f in Frame.entries) section(f.icon, f.label, f.use) { frame = f } }
         Tried.result?.let { (f, out) ->
-            SettingsGroup("What came out") {
+            SettingsGroup("What came out", Modifier.bringIntoViewRequester(intoView)) {
                 tile {
                     Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Image(
@@ -101,7 +109,7 @@ fun FramesScreen(onBack: () -> Unit) {
         var out by remember(f) { mutableStateOf<Bitmap?>(null) }
         PictureCropSheet(
             picture, onDismiss = { frame = null }, onUse = { out = it },
-            onDone = { out?.let { Tried.result = f to it }; Prefs.setFramesTried(); frame = null },
+            onDone = { out?.let { fresh = true; Tried.result = f to it }; Prefs.setFramesTried(); frame = null },
             shape = f.shape, longSide = 1080, words = CropWords(cancel = "Cancel"),
             // A contact's picture has to fill its circle.
             mayShrink = f != Frame.CIRCLE,
